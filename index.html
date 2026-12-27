@@ -399,8 +399,8 @@
   <script>
     (function () {
       const DISCORD_URL = "https://discord.gg/XTYteZsD56";
-      const STORAGE_KEY = "delta_bypass_hub_v3";
-      const THEME_KEY = "delta_hub_theme_v2";
+      const STORAGE_KEY = "delta_bypass_hub_v4";
+      const THEME_KEY = "delta_hub_theme_v3";
 
       const $ = (id) => document.getElementById(id);
       const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({
@@ -435,12 +435,16 @@
       const canvas = $("snowCanvas");
       const ctx = canvas.getContext("2d");
       let snowEnabled = true;
-      let flakes = [];
 
-      function resizeSnow() {
+      function initSnowCanvas() {
         if (!canvas) return;
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
+      }
+
+      let flakes = [];
+      function resetFlakes() {
+        if (!canvas) return;
         flakes = Array.from({ length: 85 }, () => ({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
@@ -450,6 +454,7 @@
           o: Math.random() * 0.55 + 0.3
         }));
       }
+
       function loopSnow() {
         if (!canvas) return;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -468,8 +473,14 @@
         }
         requestAnimationFrame(loopSnow);
       }
-      window.addEventListener("resize", resizeSnow);
-      resizeSnow();
+
+      window.addEventListener("resize", () => {
+        initSnowCanvas();
+        resetFlakes();
+      });
+
+      initSnowCanvas();
+      resetFlakes();
       loopSnow();
 
       /* Translations */
@@ -523,7 +534,4 @@
       }
 
       function renderAll() {
-        const t = I18N[state.lang] || I18N.en;
-        const bar = $("catJumpBar");
-        const select = $("targetCatSelect");
-        const container = $("sectionsContainer
+        const t = I1
