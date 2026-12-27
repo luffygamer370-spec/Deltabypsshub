@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Owner Script Studio — Categories & Jump Bar</title>
+  <title>Owner Script Studio — Global Edition</title>
   <style>
     :root {
       --bg: #070b14;
@@ -85,7 +85,6 @@
     .sub { color: var(--muted); font-size: 0.84rem; margin-top: 2px; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    /* Sticky Category Jump Bar */
     .cat-bar {
       position: sticky;
       top: 10px;
@@ -118,13 +117,14 @@
       transform: translateY(-2px);
     }
 
-    select, input, textarea, button {
+    select, input, textarea, button, a.btn-link {
       font-family: inherit;
       border-radius: 12px;
       border: 1px solid var(--border);
       color: var(--text);
       font-size: 0.92rem;
       transition: 0.16s ease;
+      text-decoration: none;
     }
 
     select, input, textarea {
@@ -132,21 +132,27 @@
       padding: 10px 12px;
       outline: none;
     }
+
     select:focus, input:focus, textarea:focus {
       border-color: var(--accent-2);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
     }
 
-    button {
+    button, a.btn-link {
       background: rgba(25, 36, 58, 0.88);
       padding: 9px 13px;
       cursor: pointer;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    button:hover { transform: translateY(-1px); border-color: var(--accent-2); }
+
+    button:hover, a.btn-link:hover { transform: translateY(-1px); border-color: var(--accent-2); }
     button.primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); border: none; color: #06101f; }
     button.ok { background: linear-gradient(90deg, #22c55e, #10b981); border: none; color: #052e16; }
     button.danger { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.5); color: #fecaca; }
+    a.discord-btn { background: linear-gradient(90deg, #5865F2, #4752C4); border: none; color: #fff; }
 
     .card { padding: 18px; display: grid; gap: 12px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -156,19 +162,6 @@
     }
 
     label { font-size: 0.8rem; color: var(--muted); display: grid; gap: 6px; }
-
-    .emoji-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      background: rgba(7, 11, 20, 0.68);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px;
-      max-height: 112px;
-      overflow-y: auto;
-    }
-    .emoji-btn { padding: 6px 8px; font-size: 1.05rem; border-radius: 10px; background: rgba(30, 41, 59, 0.72); }
 
     .sections { display: grid; gap: 18px; }
     .cat-section { scroll-margin-top: 76px; }
@@ -199,6 +192,15 @@
     .line-actions { display: flex; gap: 6px; }
     .line-actions button { padding: 5px 9px; font-size: 0.78rem; }
 
+    footer.glass {
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -208,41 +210,44 @@
   <div class="wrap">
     <header class="glass">
       <div>
-        <h1 id="uiTitle">Owner Script Studio ❄️</h1>
-        <p class="sub" id="uiSub">Categories + Instant Jump Bar + Line-by-line Character Scripts</p>
+        <h1 id="uiTitle">Owner Script Studio</h1>
+        <p class="sub" id="uiSub">Global Categories + Instant Jump Bar + Line-by-line Scripts</p>
       </div>
       <div class="row">
-        <button id="toggleSnowBtn">❄️ Snow: ON</button>
-        <select id="langSelect">
-          <option value="hi">🇮🇳 हिन्दी</option>
-          <option value="en">🇬🇧 English</option>
-          <option value="ja">🇯🇵 日本語</option>
-          <option value="es">🇪🇸 Español</option>
-          <option value="ar">🇸🇦 العربية</option>
+        <button id="toggleSnowBtn">Snow: ON</button>
+        <select id="langSelect" aria-label="Language">
+          <option value="en">English (US)</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="pt">Português</option>
+          <option value="it">Italiano</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="ar">العربية</option>
+          <option value="ru">Русский</option>
         </select>
         <button id="toggleOwnerBtn" class="primary">Owner Mode: ON</button>
       </div>
     </header>
 
-    <!-- Top Jump Bar -->
     <nav id="catJumpBar" class="glass cat-bar" aria-label="Categories"></nav>
 
-    <!-- Owner Controls -->
     <section id="ownerPanel" class="glass card">
-      <h2 id="uiCreateCat">1. नई Category बनाएं (ऊपर तुरंत बटन जुड़ जाएगा)</h2>
+      <h2 id="uiCreateCat">1. Create Category</h2>
       <div class="grid-3">
         <input id="newCatName" placeholder="e.g. Blox Fruits / Rivals / 99 Nights" />
-        <input id="newCatIcon" value="🍎" maxlength="8" placeholder="Icon" />
+        <input id="newCatIcon" value="CAT" maxlength="8" placeholder="Tag" />
         <input id="newCatDesc" placeholder="Short note (optional)" />
         <button id="addCatBtn" class="primary">+ Add Category</button>
       </div>
 
       <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
 
-      <h2 id="uiAddLine">2. Category के अंदर Character & Line जोड़ें</h2>
+      <h2 id="uiAddLine">2. Add Character & Line</h2>
       <div class="grid-2">
         <label>
-          <span id="lblSelectCat">Category चुनें</span>
+          <span id="lblSelectCat">Select Category</span>
           <select id="targetCatSelect"></select>
         </label>
         <div class="grid-2">
@@ -251,8 +256,8 @@
             <input id="charInput" placeholder="e.g. Luffy / Scripter" />
           </label>
           <label>
-            <span id="lblAvatar">Character Emoji</span>
-            <input id="avatarInput" value="🏴‍☠️" maxlength="8" />
+            <span id="lblAvatar">Character Tag</span>
+            <input id="avatarInput" value="ID" maxlength="8" />
           </label>
         </div>
       </div>
@@ -268,19 +273,27 @@
         <button id="importBtn">Import JSON</button>
         <input id="importFile" type="file" accept=".json" class="hidden" />
       </div>
-
-      <div>
-        <p class="sub" style="margin-bottom:6px;" id="lblEmoji">Emoji Pack (tap to insert):</p>
-        <div id="emojiBar" class="emoji-bar"></div>
-      </div>
     </section>
 
-    <!-- All Categories & Lines -->
     <main id="sectionsContainer" class="sections"></main>
+
+    <footer class="glass">
+      <div>
+        <div id="uiFooterText" style="font-weight:600;">Join our official Discord server</div>
+        <div class="sub" id="discordDisplay">https://discord.gg/YOUR-SERVER-INVITE</div>
+      </div>
+      <div class="row">
+        <a id="discordLinkBtn" class="btn-link discord-btn" href="https://discord.gg/YOUR-SERVER-INVITE" target="_blank" rel="noopener noreferrer">
+          Discord Server
+        </a>
+        <button id="copyDiscordBtn">Copy Link</button>
+      </div>
+    </footer>
   </div>
 
   <script>
-    /* Snowfall */
+    const DISCORD_URL = "https://discord.gg/YOUR-SERVER-INVITE";
+
     const canvas = document.getElementById("snowCanvas");
     const ctx = canvas.getContext("2d");
     let snowEnabled = true;
@@ -315,43 +328,28 @@
     window.addEventListener("resize", resizeSnow);
     resizeSnow(); loopSnow();
 
-    /* I18N */
     const I18N = {
-      hi: { title: "Owner Script Studio ❄️", sub: "Categories + ऊपर Jump Bar + लाइन-बाय-लाइन Scripts", addCat: "+ Category जोड़ें", addLine: "+ लाइन जोड़ें", copy: "Copy", delCat: "Category हटाएं" },
-      en: { title: "Owner Script Studio ❄️", sub: "Categories + Instant Jump Bar + Line-by-line Scripts", addCat: "+ Add Category", addLine: "+ Add Line", copy: "Copy", delCat: "Delete Category" },
-      ja: { title: "オーナー・スクリプト・スタジオ ❄️", sub: "カテゴリー別・ジャンプバー・セリフ管理", addCat: "+ 追加", addLine: "+ 行を追加", copy: "コピー", delCat: "削除" },
-      es: { title: "Owner Script Studio ❄️", sub: "Categorías + Barra de salto + Guiones", addCat: "+ Categoría", addLine: "+ Línea", copy: "Copiar", delCat: "Eliminar" },
-      ar: { title: "استوديو السكربت للمالك ❄️", sub: "فئات + شريط انتقال سريع + أسطر السكربت", addCat: "+ إضافة فئة", addLine: "+ إضافة سطر", copy: "نسخ", delCat: "حذف الفئة" }
+      en: { title: "Owner Script Studio", sub: "Global Categories + Instant Jump Bar + Line-by-line Scripts", addCat: "+ Add Category", addLine: "+ Add Line", copy: "Copy", delCat: "Delete Category", empty: "No lines in this category yet.", footer: "Join our official Discord server" },
+      es: { title: "Owner Script Studio", sub: "Categorías globales + Barra de salto + Guiones", addCat: "+ Categoría", addLine: "+ Línea", copy: "Copiar", delCat: "Eliminar", empty: "Aún no hay líneas en esta categoría.", footer: "Únete a nuestro servidor oficial de Discord" },
+      fr: { title: "Owner Script Studio", sub: "Catégories globales + Barre rapide + Scripts", addCat: "+ Catégorie", addLine: "+ Ligne", copy: "Copier", delCat: "Supprimer", empty: "Aucune ligne dans cette catégorie.", footer: "Rejoignez notre serveur Discord officiel" },
+      de: { title: "Owner Script Studio", sub: "Globale Kategorien + Schnellleiste + Skripte", addCat: "+ Kategorie", addLine: "+ Zeile", copy: "Kopieren", delCat: "Löschen", empty: "Noch keine Zeilen in dieser Kategorie.", footer: "Tritt unserem offiziellen Discord-Server bei" },
+      pt: { title: "Owner Script Studio", sub: "Categorias globais + Barra rápida + Scripts", addCat: "+ Categoria", addLine: "+ Linha", copy: "Copiar", delCat: "Excluir", empty: "Ainda não há linhas nesta categoria.", footer: "Entre no nosso servidor oficial do Discord" },
+      it: { title: "Owner Script Studio", sub: "Categorie globali + Barra rapida + Script", addCat: "+ Categoria", addLine: "+ Riga", copy: "Copia", delCat: "Elimina", empty: "Nessuna riga in questa categoria.", footer: "Unisciti al nostro server Discord ufficiale" },
+      ja: { title: "Owner Script Studio", sub: "グローバルカテゴリ・ジャンプバー・行別スクリプト", addCat: "+ 追加", addLine: "+ 行を追加", copy: "コピー", delCat: "削除", empty: "このカテゴリにはまだ行がありません。", footer: "公式Discordサーバーに参加" },
+      ko: { title: "Owner Script Studio", sub: "글로벌 카테고리 · 점프 바 · 줄별 스크립트", addCat: "+ 카테고리", addLine: "+ 줄 추가", copy: "복사", delCat: "삭제", empty: "이 카테고리에 아직 줄이 없습니다.", footer: "공식 Discord 서버 참여" },
+      ar: { title: "Owner Script Studio", sub: "فئات عالمية + شريط انتقال سريع + سطور السكربت", addCat: "+ إضافة فئة", addLine: "+ إضافة سطر", copy: "نسخ", delCat: "حذف", empty: "لا توجد أسطر في هذه الفئة بعد.", footer: "انضم إلى خادم Discord الرسمي" },
+      ru: { title: "Owner Script Studio", sub: "Категории + Быстрый переход + Строки скриптов", addCat: "+ Категория", addLine: "+ Строка", copy: "Копировать", delCat: "Удалить", empty: "В этой категории пока нет строк.", footer: "Присоединяйтесь к нашему Discord-серверу" }
     };
 
-    const EMOJIS = [
-      "❄️","🔥","⚡","🍎","⚔️","👑","🎭","🎬","📜","✨","🚀","💥","🛡️","🐉","🐺","🏴‍☠️",
-      "🧠","💎","🎯","🕹️","👾","🤖","🌙","🌊","🔊","📌","✅","😂","😎","🤩","🫡","❤️"
-    ];
-
-    const STORAGE_KEY = "owner_script_cats_v1";
+    const STORAGE_KEY = "owner_script_global_v1";
     const slug = (s) => "cat-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Math.random().toString(36).slice(2, 6);
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
-      lang: "hi",
+      lang: "en",
       ownerMode: true,
       categories: [
-        {
-          id: "cat-blox-fruits",
-          name: "Blox Fruits",
-          icon: "🍎",
-          desc: "Auto farm & showcase lines",
-          lines: [
-            { avatar: "🏴‍☠️", character: "Luffy", text: "Blox Fruits script ready! 🔥" }
-          ]
-        },
-        {
-          id: "cat-rivals",
-          name: "Rivals",
-          icon: "⚔️",
-          desc: "Match notes & loader",
-          lines: []
-        }
+        { id: "cat-blox-fruits", name: "Blox Fruits", icon: "BF", desc: "Auto farm & showcase lines", lines: [] },
+        { id: "cat-rivals", name: "Rivals", icon: "RV", desc: "Match notes & loader", lines: [] }
       ]
     };
 
@@ -361,21 +359,24 @@
     function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
     function applyUI() {
-      const t = I18N[state.lang] || I18N.hi;
+      const t = I18N[state.lang] || I18N.en;
       document.documentElement.lang = state.lang;
       document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
       $("uiTitle").textContent = t.title;
       $("uiSub").textContent = t.sub;
       $("addCatBtn").textContent = t.addCat;
       $("addLineBtn").textContent = t.addLine;
+      $("uiFooterText").textContent = t.footer;
+      $("discordDisplay").textContent = DISCORD_URL;
+      $("discordLinkBtn").href = DISCORD_URL;
       $("langSelect").value = state.lang;
       $("ownerPanel").classList.toggle("hidden", !state.ownerMode);
       $("toggleOwnerBtn").textContent = `Owner Mode: ${state.ownerMode ? "ON" : "OFF"}`;
-      $("toggleSnowBtn").textContent = `❄️ Snow: ${snowEnabled ? "ON" : "OFF"}`;
+      $("toggleSnowBtn").textContent = `Snow: ${snowEnabled ? "ON" : "OFF"}`;
     }
 
     function renderAll() {
-      const t = I18N[state.lang] || I18N.hi;
+      const t = I18N[state.lang] || I18N.en;
       const bar = $("catJumpBar");
       const select = $("targetCatSelect");
       const container = $("sectionsContainer");
@@ -386,31 +387,28 @@
       container.innerHTML = "";
 
       state.categories.forEach((cat, cIdx) => {
-        /* Top Pill */
         const pill = document.createElement("a");
         pill.className = "cat-pill";
         pill.href = `#${cat.id}`;
-        pill.textContent = `${cat.icon || "📁"} ${cat.name} (${cat.lines.length})`;
+        pill.textContent = `${cat.icon || "CAT"} · ${cat.name} (${cat.lines.length})`;
         pill.onclick = () => {
           document.querySelectorAll(".cat-pill").forEach((p) => p.classList.remove("active"));
           pill.classList.add("active");
         };
         bar.appendChild(pill);
 
-        /* Dropdown option */
         const opt = document.createElement("option");
         opt.value = cat.id;
-        opt.textContent = `${cat.icon || "📁"} ${cat.name}`;
+        opt.textContent = `${cat.icon || "CAT"} · ${cat.name}`;
         select.appendChild(opt);
 
-        /* Section */
         const sec = document.createElement("section");
         sec.id = cat.id;
         sec.className = "glass card cat-section";
         sec.innerHTML = `
           <div class="cat-head">
             <div>
-              <div class="cat-title">${esc(cat.icon || "📁")} ${esc(cat.name)}</div>
+              <div class="cat-title">${esc(cat.icon || "CAT")} · ${esc(cat.name)}</div>
               ${cat.desc ? `<div class="sub">${esc(cat.desc)}</div>` : ""}
             </div>
             <div class="row">
@@ -422,15 +420,15 @@
             ${cat.lines.length ? cat.lines.map((ln, lIdx) => `
               <div class="line">
                 <div class="line-top">
-                  <div class="char">${esc(ln.avatar || "🎭")} ${esc(ln.character || "Character")} <span class="sub">#${lIdx + 1}</span></div>
+                  <div class="char">${esc(ln.avatar || "ID")} · ${esc(ln.character || "Character")} <span class="sub">#${lIdx + 1}</span></div>
                   <div class="line-actions">
                     <button data-copyline="${cIdx}:${lIdx}">${t.copy}</button>
-                    ${state.ownerMode ? `<button data-delline="${cIdx}:${lIdx}">✕</button>` : ""}
+                    ${state.ownerMode ? `<button data-delline="${cIdx}:${lIdx}">X</button>` : ""}
                   </div>
                 </div>
                 <div class="line-text">${esc(ln.text)}</div>
               </div>
-            `).join("") : `<p class="sub">इस कैटेगरी में अभी कोई लाइन नहीं है।</p>`}
+            `).join("") : `<p class="sub">${esc(t.empty)}</p>`}
           </div>
         `;
         container.appendChild(sec);
@@ -476,23 +474,6 @@
       });
     }
 
-    function buildEmojis() {
-      const bar = $("emojiBar");
-      EMOJIS.forEach((emo) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "emoji-btn";
-        btn.textContent = emo;
-        btn.onclick = () => {
-          const el = $("lineInput");
-          const s = el.selectionStart ?? el.value.length;
-          el.value = el.value.slice(0, s) + emo + el.value.slice(s);
-          el.focus();
-        };
-        bar.appendChild(btn);
-      });
-    }
-
     $("addCatBtn").onclick = () => {
       const name = $("newCatName").value.trim();
       if (!name) return;
@@ -500,7 +481,7 @@
       state.categories.push({
         id: newId,
         name,
-        icon: $("newCatIcon").value.trim() || "📁",
+        icon: $("newCatIcon").value.trim() || "CAT",
         desc: $("newCatDesc").value.trim(),
         lines: []
       });
@@ -517,35 +498,18 @@
       if (!cat || !text) return;
       cat.lines.push({
         character: $("charInput").value.trim() || "Character",
-        avatar: $("avatarInput").value.trim() || "🎭",
+        avatar: $("avatarInput").value.trim() || "ID",
         text
       });
       $("lineInput").value = "";
       save(); renderAll();
     };
 
+    $("copyDiscordBtn").onclick = async () => {
+      await navigator.clipboard.writeText(DISCORD_URL);
+      $("copyDiscordBtn").textContent = "Copied!";
+      setTimeout(() => ($("copyDiscordBtn").textContent = "Copy Link"), 1100);
+    };
+
     $("langSelect").onchange = (e) => { state.lang = e.target.value; save(); applyUI(); renderAll(); };
-    $("toggleOwnerBtn").onclick = () => { state.ownerMode = !state.ownerMode; save(); applyUI(); renderAll(); };
-    $("toggleSnowBtn").onclick = () => { snowEnabled = !snowEnabled; applyUI(); };
-
-    $("exportBtn").onclick = () => {
-      const blob = new Blob([JSON.stringify(state.categories, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "categories-scripts.json";
-      a.click();
-    };
-    $("importBtn").onclick = () => $("importFile").click();
-    $("importFile").onchange = async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const data = JSON.parse(await file.text());
-      if (Array.isArray(data)) { state.categories = data; save(); renderAll(); }
-    };
-
-    buildEmojis();
-    applyUI();
-    renderAll();
-  </script>
-</body>
-</html>
+    $("toggleOwnerBtn").onclick = () => { state.ownerMode = !state.ownerMode; save(); applyUI(); r
