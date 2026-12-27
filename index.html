@@ -15,19 +15,13 @@
       --accent2: #7c3aed;
       --discord: #5865f2;
       --green: #10b981;
+      --red: #ef4444;
       --text: #e2e8f0;
       --muted: #94a3b8;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth; /* Smooth Jump */
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -40,12 +34,11 @@
       line-height: 1.5;
     }
 
-    /* Navbar */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(7, 9, 15, 0.88);
+      background: rgba(7, 9, 15, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 20px;
@@ -87,33 +80,35 @@
       transition: 0.2s ease;
     }
 
-    .btn-discord {
-      background: var(--discord);
-      color: #fff;
-    }
-    .btn-discord:hover {
-      background: #4752c4;
-      transform: translateY(-1px);
-    }
+    .btn-discord { background: var(--discord); color: #fff; }
+    .btn-discord:hover { background: #4752c4; transform: translateY(-1px); }
 
     .btn-free {
       background: rgba(16, 185, 129, 0.15);
       color: var(--green);
       border-color: rgba(16, 185, 129, 0.4);
     }
-    .btn-free:hover {
-      background: var(--green);
-      color: #04110c;
+    .btn-free:hover { background: var(--green); color: #04110c; }
+
+    .btn-owner {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-owner:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-owner.unlocked {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green);
+      border-color: rgba(16, 185, 129, 0.4);
     }
 
     .btn-add {
       background: linear-gradient(135deg, var(--accent), var(--accent2));
       color: #050811;
     }
-    .btn-add:hover {
-      opacity: 0.9;
-      transform: translateY(-1px);
-    }
+    .btn-add:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .hidden { display: none !important; }
 
     select.lang-select {
       background: var(--card);
@@ -126,7 +121,6 @@
       outline: none;
     }
 
-    /* Hero Section */
     .hero {
       text-align: center;
       padding: 50px 20px 30px;
@@ -143,13 +137,8 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .hero p {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 24px;
-    }
+    .hero p { color: var(--muted); font-size: 1rem; margin-bottom: 24px; }
 
-    /* Category Jump Bar */
     .jump-bar {
       max-width: 1050px;
       margin: 0 auto 30px;
@@ -171,7 +160,6 @@
       text-decoration: none;
       transition: 0.2s ease;
     }
-
     .jump-btn:hover {
       border-color: var(--accent);
       color: var(--accent);
@@ -179,18 +167,8 @@
       transform: translateY(-2px);
     }
 
-    /* Main Container */
-    .container {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 0 20px 60px;
-    }
-
-    /* Category Section */
-    .category-section {
-      margin-bottom: 45px;
-      scroll-margin-top: 85px;
-    }
+    .container { max-width: 1050px; margin: 0 auto; padding: 0 20px 60px; }
+    .category-section { margin-bottom: 45px; scroll-margin-top: 85px; }
 
     .category-header {
       display: flex;
@@ -226,21 +204,13 @@
       gap: 12px;
       transition: 0.2s ease;
     }
-
     .script-card:hover {
       border-color: rgba(0, 229, 255, 0.4);
       background: var(--card-hover);
     }
 
-    .script-name {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .script-desc {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .script-name { font-size: 1.05rem; font-weight: 700; }
+    .script-desc { font-size: 0.85rem; color: var(--muted); }
 
     .code-box {
       background: #06080d;
@@ -256,11 +226,7 @@
       max-height: 110px;
     }
 
-    .card-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: auto;
-    }
+    .card-actions { display: flex; gap: 8px; margin-top: auto; }
 
     .copy-btn {
       flex: 1;
@@ -273,26 +239,21 @@
       cursor: pointer;
       transition: 0.2s;
     }
-
-    .copy-btn:hover {
-      background: var(--accent);
-      color: #050811;
-    }
+    .copy-btn:hover { background: var(--accent); color: #050811; }
 
     .del-btn {
       background: rgba(239, 68, 68, 0.12);
       color: #f87171;
       border: 1px solid rgba(239, 68, 68, 0.3);
-      padding: 8px 10px;
+      padding: 8px 12px;
       border-radius: 8px;
       cursor: pointer;
     }
 
-    /* Modal for Adding Scripts */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -300,10 +261,7 @@
       z-index: 200;
       padding: 16px;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       background: var(--card);
@@ -317,19 +275,10 @@
       gap: 14px;
     }
 
-    .modal h2 {
-      font-size: 1.2rem;
-      color: var(--accent);
-    }
+    .modal h2 { font-size: 1.2rem; color: var(--accent); }
+    .modal label { font-size: 0.85rem; color: var(--muted); display: block; margin-bottom: 4px; }
 
-    .modal label {
-      font-size: 0.85rem;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .modal input, .modal select, .modal textarea {
+    .modal input, .modal textarea {
       width: 100%;
       background: #070a12;
       border: 1px solid var(--border);
@@ -340,7 +289,6 @@
       font-size: 0.9rem;
       outline: none;
     }
-
     .modal textarea {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
@@ -348,14 +296,8 @@
       resize: vertical;
     }
 
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 6px;
-    }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -371,11 +313,7 @@
       transition: 0.25s ease;
       z-index: 300;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     footer {
       text-align: center;
@@ -392,17 +330,17 @@
   <nav class="navbar">
     <div class="brand">DELTA BYPASS HUB</div>
     <div class="nav-actions">
-      <!-- Replace # with your real Discord invite link -->
-      <a href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" class="btn btn-discord" data-i18n="discordBtn">
+      <a href="https://discord.gg/Hnd8TNgpU" target="_blank" rel="noopener noreferrer" class="btn btn-discord" data-i18n="discordBtn">
         💬 Discord Server
       </a>
       <a href="#free-read" class="btn btn-free" data-i18n="freeReadBtn">
         📖 Free Read
       </a>
-      <button class="btn btn-add" onclick="openModal()" data-i18n="addScriptBtn">
+      <button type="button" id="ownerBtn" class="btn btn-owner">🔒 Owner</button>
+      <button type="button" id="addScriptBtn" class="btn btn-add hidden" data-i18n="addScriptBtn">
         + Add Script
       </button>
-      <select class="lang-select" id="langSelect" onchange="changeLanguage(this.value)">
+      <select class="lang-select" id="langSelect">
         <option value="en">English</option>
         <option value="hi">हिंदी (Hindi)</option>
         <option value="hinglish">Hinglish</option>
@@ -420,15 +358,12 @@
   </header>
 
   <!-- Smooth Jump Category Buttons -->
-  <div class="jump-bar" id="jumpBar">
-    <!-- Auto-generated by JS -->
-  </div>
+  <div class="jump-bar" id="jumpBar"></div>
 
   <!-- Scripts Container -->
   <main class="container">
     <div id="categoriesContainer"></div>
 
-    <!-- Free Read / Guide Section -->
     <section id="free-read" class="category-section">
       <div class="category-header">
         <div class="category-title" data-i18n="freeReadTitle">📖 Free Read & How to Use</div>
@@ -439,7 +374,7 @@
           1. Select your game category from the top jump bar.<br>
           2. Click "Copy Script" to copy the loadstring.<br>
           3. Paste it into your executor and run.<br>
-          4. Join our Discord server for updates, key bypass help, and new scripts!
+          4. Join our Discord server: <a href="https://discord.gg/Hnd8TNgpU" target="_blank" style="color:#00e5ff;">discord.gg/Hnd8TNgpU</a>
         </p>
       </div>
     </section>
@@ -449,7 +384,22 @@
     © 2026 Delta Bypass Hub • Hosted on GitHub Pages
   </footer>
 
-  <!-- Add Script Modal -->
+  <!-- Owner Login Modal -->
+  <div class="modal-backdrop" id="ownerModal">
+    <div class="modal" style="max-width: 360px;">
+      <h2>🔒 Owner Login</h2>
+      <div>
+        <label>Enter Owner Password</label>
+        <input type="password" id="ownerPassInput" placeholder="Password..." />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="cancelOwnerBtn" style="background:#1e293b;color:#fff;">Cancel</button>
+        <button type="button" class="btn btn-add" id="submitOwnerBtn">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Script Modal (Owner Only) -->
   <div class="modal-backdrop" id="scriptModal">
     <div class="modal">
       <h2 data-i18n="modalTitle">Add New Script</h2>
@@ -471,8 +421,8 @@
         <textarea id="newCode" placeholder='loadstring(game:HttpGet("..."))()'></textarea>
       </div>
       <div class="modal-footer">
-        <button class="btn" style="background:#1e293b;color:#fff;" onclick="closeModal()" data-i18n="cancelBtn">Cancel</button>
-        <button class="btn btn-add" onclick="saveNewScript()" data-i18n="saveBtn">Save Script</button>
+        <button type="button" class="btn" id="cancelScriptBtn" style="background:#1e293b;color:#fff;" data-i18n="cancelBtn">Cancel</button>
+        <button type="button" class="btn btn-add" id="saveScriptBtn" data-i18n="saveBtn">Save Script</button>
       </div>
     </div>
   </div>
@@ -480,7 +430,9 @@
   <div class="toast" id="toast">Copied!</div>
 
   <script>
-    // Default Scripts (Edit these directly in GitHub to make them permanent for all visitors)
+    // Change your Owner Password here!
+    const OWNER_PASSWORD = "delta123";
+
     const defaultScripts = [
       {
         id: 1,
@@ -512,7 +464,6 @@
       }
     ];
 
-    // Translations
     const translations = {
       en: {
         discordBtn: "💬 Discord Server",
@@ -524,7 +475,7 @@
         copied: "Script Copied!",
         freeReadTitle: "📖 Free Read & How to Use",
         freeReadCardTitle: "Delta Bypass Hub Guide",
-        freeReadDesc: "1. Select your game category from the top jump bar.<br>2. Click 'Copy Script' to copy the loadstring.<br>3. Paste it into your executor and run.<br>4. Join our Discord server for updates & new scripts!",
+        freeReadDesc: '1. Select your game category from the top jump bar.<br>2. Click "Copy Script" to copy the loadstring.<br>3. Paste it into your executor and run.<br>4. Join our Discord server: <a href="https://discord.gg/Hnd8TNgpU" target="_blank" style="color:#00e5ff;">discord.gg/Hnd8TNgpU</a>',
         modalTitle: "Add New Script",
         labelCat: "Category",
         labelTitle: "Script Name",
@@ -543,7 +494,7 @@
         copied: "स्क्रिप्ट कॉपी हो गई!",
         freeReadTitle: "📖 फ्री रीड और इस्तेमाल कैसे करें",
         freeReadCardTitle: "डेल्टा बाइपास हब गाइड",
-        freeReadDesc: "1. ऊपर दी गई कैटेगरी से अपना गेम चुनें।<br>2. 'स्क्रिप्ट कॉपी करें' बटन दबाएँ।<br>3. अपने एक्ज़ीक्यूटर में पेस्ट करें और चलाएँ।<br>4. नई स्क्रिप्ट और अपडेट के लिए हमारा डिस्कॉर्ड सर्वर जॉइन करें!",
+        freeReadDesc: '1. ऊपर दी गई कैटेगरी से अपना गेम चुनें।<br>2. "स्क्रिप्ट कॉपी करें" बटन दबाएँ।<br>3. अपने एक्ज़ीक्यूटर में पेस्ट करें और चलाएँ।<br>4. डिस्कॉर्ड सर्वर जॉइन करें: <a href="https://discord.gg/Hnd8TNgpU" target="_blank" style="color:#00e5ff;">discord.gg/Hnd8TNgpU</a>',
         modalTitle: "नई स्क्रिप्ट जोड़ें",
         labelCat: "कैटेगरी",
         labelTitle: "स्क्रिप्ट का नाम",
@@ -562,7 +513,7 @@
         copied: "Script Copy Ho Gayi!",
         freeReadTitle: "📖 Free Read & Kaise Use Karein",
         freeReadCardTitle: "Delta Bypass Hub Guide",
-        freeReadDesc: "1. Upar di gayi category se apna game choose karein.<br>2. 'Copy Script' button par click karein.<br>3. Apne executor mein paste karke run karein.<br>4. Latest updates ke liye hamara Discord join karein!",
+        freeReadDesc: '1. Upar di gayi category se apna game choose karein.<br>2. "Copy Script" button par click karein.<br>3. Apne executor mein paste karke run karein.<br>4. Discord join karein: <a href="https://discord.gg/Hnd8TNgpU" target="_blank" style="color:#00e5ff;">discord.gg/Hnd8TNgpU</a>',
         modalTitle: "Nayi Script Add Karein",
         labelCat: "Category",
         labelTitle: "Script Name",
@@ -581,7 +532,7 @@
         copied: "¡Script Copiado!",
         freeReadTitle: "📖 Lectura Gratis y Guía",
         freeReadCardTitle: "Guía de Delta Bypass Hub",
-        freeReadDesc: "1. Selecciona tu categoría arriba.<br>2. Haz clic en 'Copiar Script'.<br>3. Pégalo en tu ejecutor y úsalo.<br>4. ¡Únete a nuestro Discord para más updates!",
+        freeReadDesc: '1. Selecciona tu categoría arriba.<br>2. Haz clic en "Copiar Script".<br>3. Pégalo en tu ejecutor y úsalo.<br>4. Discord: <a href="https://discord.gg/Hnd8TNgpU" target="_blank" style="color:#00e5ff;">discord.gg/Hnd8TNgpU</a>',
         modalTitle: "Añadir Nuevo Script",
         labelCat: "Categoría",
         labelTitle: "Nombre del Script",
@@ -600,7 +551,7 @@
         copied: "Script Copiado!",
         freeReadTitle: "📖 Leitura Grátis e Como Usar",
         freeReadCardTitle: "Guia Delta Bypass Hub",
-        freeReadDesc: "1. Escolha a categoria no topo.<br>2. Clique em 'Copiar Script'.<br>3. Cole no seu executor.<br>4. Entre no nosso Discord!",
+        freeReadDesc: '1. Escolha a categoria no topo.<br>2. Clique em "Copiar Script".<br>3. Cole no seu executor.<br>4. Discord: <a href="https://discord.gg/Hnd8TNgpU" target="_blank" style="color:#00e5ff;">discord.gg/Hnd8TNgpU</a>',
         modalTitle: "Adicionar Script",
         labelCat: "Categoria",
         labelTitle: "Nome do Script",
@@ -619,7 +570,7 @@
         copied: "تم النسخ!",
         freeReadTitle: "📖 قراءة مجانية وطريقة الاستخدام",
         freeReadCardTitle: "دليل Delta Bypass Hub",
-        freeReadDesc: "1. اختر الفئة من الأعلى.<br>2. انقر على 'نسخ السكربت'.<br>3. الصقه في المشغل الخاص بك.<br>4. انضم إلى سيرفر الديسكورد!",
+        freeReadDesc: '1. اختر الفئة من الأعلى.<br>2. انقر على "نسخ السكربت".<br>3. الصقه في المشغل الخاص بك.<br>4. <a href="https://discord.gg/Hnd8TNgpU" target="_blank" style="color:#00e5ff;">discord.gg/Hnd8TNgpU</a>',
         modalTitle: "إضافة سكربت جديد",
         labelCat: "الفئة",
         labelTitle: "اسم السكربت",
@@ -631,42 +582,12 @@
     };
 
     let currentLang = localStorage.getItem("dbh_lang") || "en";
+    let isOwner = localStorage.getItem("dbh_owner") === "true";
     let scripts = JSON.parse(localStorage.getItem("dbh_scripts")) || defaultScripts;
 
     function slugify(text) {
       return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
     }
 
-    function render() {
-      const jumpBar = document.getElementById("jumpBar");
-      const container = document.getElementById("categoriesContainer");
-      const catSuggestions = document.getElementById("catSuggestions");
-
-      jumpBar.innerHTML = "";
-      container.innerHTML = "";
-      catSuggestions.innerHTML = "";
-
-      const grouped = {};
-      scripts.forEach(s => {
-        if (!grouped[s.category]) grouped[s.category] = [];
-        grouped[s.category].push(s);
-      });
-
-      const t = translations[currentLang];
-
-      Object.keys(grouped).forEach(cat => {
-        const id = "cat-" + slugify(cat);
-
-        // Add suggestion
-        const opt = document.createElement("option");
-        opt.value = cat;
-        catSuggestions.appendChild(opt);
-
-        // Add smooth jump button
-        const jumpBtn = document.createElement("a");
-        jumpBtn.href = "#" + id;
-        jumpBtn.className = "jump-btn";
-        jumpBtn.textContent = cat;
-        jumpBar.appendChild(jumpBtn);
-
-        // C
+    function escapeHtml(str) {
+      return S
