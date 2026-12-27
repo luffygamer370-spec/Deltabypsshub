@@ -4,534 +4,669 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Welcome to Delta Bypass Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #060a13;
-      --bg-2: #0b1324;
-      --glass: rgba(15, 23, 40, 0.74);
-      --glass-strong: rgba(19, 29, 50, 0.9);
-      --border: rgba(148, 163, 184, 0.22);
-      --text: #f8fafc;
+      --bg: #07090f;
+      --card: #0f1420;
+      --card-hover: #141b2d;
+      --border: #1f293d;
+      --accent: #00e5ff;
+      --accent2: #7c3aed;
+      --discord: #5865f2;
+      --green: #10b981;
+      --text: #e2e8f0;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #7c5cff;
-      --ok: #22c55e;
-      --danger: #ef4444;
-      --discord: #5865F2;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth; /* Smooth Jump */
+    }
 
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background:
-        radial-gradient(950px 520px at 15% -10%, color-mix(in srgb, var(--accent-2) 28%, transparent), transparent 60%),
-        radial-gradient(820px 500px at 90% 0%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 60%),
-        linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%);
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.08), transparent 30%),
+        radial-gradient(circle at 85% 20%, rgba(124, 58, 237, 0.1), transparent 35%);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px 14px 96px;
-      overflow-x: hidden;
+      line-height: 1.5;
     }
 
-    #snowCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 1020px;
-      margin: 0 auto;
-      display: grid;
-      gap: 14px;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .glass {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
-      animation: fadeUp 0.4s ease both;
-    }
-
-    header.hero {
-      padding: 20px;
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 9, 15, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: color-mix(in srgb, var(--accent) 16%, transparent);
-      color: var(--accent);
-      border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
-      margin-bottom: 8px;
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--accent), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
     }
 
-    h1 {
-      font-size: clamp(1.4rem, 3.2vw, 2rem);
-      background: linear-gradient(90deg, #ffffff, var(--accent), var(--accent-2));
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-discord {
+      background: var(--discord);
+      color: #fff;
+    }
+    .btn-discord:hover {
+      background: #4752c4;
+      transform: translateY(-1px);
+    }
+
+    .btn-free {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+    .btn-free:hover {
+      background: var(--green);
+      color: #04110c;
+    }
+
+    .btn-add {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #050811;
+    }
+    .btn-add:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    select.lang-select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 50px 20px 30px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #fff, var(--accent), #a78bfa);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .sub { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-    .theme-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 12px;
-      background: rgba(9, 15, 28, 0.78);
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-    }
-    .theme-box input[type="color"] {
-      width: 28px;
-      height: 28px;
-      padding: 0;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-    }
-    .swatch {
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.45);
-      cursor: pointer;
-      padding: 0;
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 24px;
     }
 
-    .cat-bar {
-      position: sticky;
-      top: 10px;
-      z-index: 20;
-      padding: 10px 12px;
+    /* Category Jump Bar */
+    .jump-bar {
+      max-width: 1050px;
+      margin: 0 auto 30px;
+      padding: 0 20px;
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: thin;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
     }
 
-    .cat-pill {
-      flex: 0 0 auto;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
+    .jump-btn {
+      background: var(--card);
+      color: var(--text);
       border: 1px solid var(--border);
-      color: #e2e8f0;
-      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
       font-size: 0.88rem;
-      cursor: pointer;
-      transition: 0.18s ease;
+      font-weight: 600;
       text-decoration: none;
+      transition: 0.2s ease;
     }
 
-    .cat-pill:hover, .cat-pill.active {
-      background: linear-gradient(90deg, var(--accent-2), var(--accent));
-      color: #06101f;
-      border-color: transparent;
+    .jump-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.2);
       transform: translateY(-2px);
     }
 
-    select, input, textarea, button, a.btn-link {
-      font-family: inherit;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 0.92rem;
-      transition: 0.16s ease;
-      text-decoration: none;
+    /* Main Container */
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
     }
 
-    select, input, textarea {
-      background: rgba(9, 15, 28, 0.84);
-      padding: 10px 12px;
+    /* Category Section */
+    .category-section {
+      margin-bottom: 45px;
+      scroll-margin-top: 85px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .category-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scripts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .script-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: 0.2s ease;
+    }
+
+    .script-card:hover {
+      border-color: rgba(0, 229, 255, 0.4);
+      background: var(--card-hover);
+    }
+
+    .script-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .script-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .code-box {
+      background: #06080d;
+      border: 1px solid #1b2436;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #38bdf8;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 110px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .copy-btn {
+      flex: 1;
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      padding: 8px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #050811;
+    }
+
+    .del-btn {
+      background: rgba(239, 68, 68, 0.12);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Modal for Adding Scripts */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 480px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal h2 {
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .modal label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .modal input, .modal select, .modal textarea {
+      width: 100%;
+      background: #070a12;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
       outline: none;
     }
 
-    select:focus, input:focus, textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+    .modal textarea {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      min-height: 110px;
+      resize: vertical;
     }
 
-    button, a.btn-link {
-      background: rgba(25, 36, 58, 0.92);
-      padding: 9px 14px;
-      cursor: pointer;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    button:hover, a.btn-link:hover { transform: translateY(-1px); border-color: var(--accent); }
-    button.primary { background: linear-gradient(90deg, var(--accent-2), var(--accent)); border: none; color: #06101f; }
-    button.ok { background: linear-gradient(90deg, #22c55e, #10b981); border: none; color: #052e16; }
-    button.danger { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.5); color: #fecaca; }
-    a.discord-btn { background: linear-gradient(90deg, var(--discord), #4752C4); border: none; color: #fff; }
-
-    .card { padding: 18px; display: grid; gap: 12px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: 1.4fr 1fr 0.7fr auto; gap: 10px; }
-    @media (max-width: 760px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
-
-    label { font-size: 0.8rem; color: var(--muted); display: grid; gap: 6px; }
-
-    .sections { display: grid; gap: 18px; }
-    .cat-section { scroll-margin-top: 76px; }
-    .cat-head {
+    .modal-footer {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    .cat-title { font-size: 1.2rem; font-weight: 800; color: var(--accent); }
-
-    .lines { display: grid; gap: 10px; margin-top: 10px; }
-    .line {
-      background: var(--glass-strong);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 15px;
-      display: grid;
-      gap: 6px;
-      animation: fadeUp 0.35s ease both;
-    }
-    .line-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .char { font-weight: 700; color: #e2e8f0; }
-    .line-text { white-space: pre-wrap; line-height: 1.55; }
-    .line-actions { display: flex; gap: 6px; }
-    .line-actions button { padding: 5px 10px; font-size: 0.78rem; }
-
-    footer.glass {
-      padding: 16px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
+      margin-top: 6px;
     }
 
-    .corner-feedback {
+    /* Toast */
+    .toast {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 40;
-      display: grid;
-      justify-items: end;
-      gap: 10px;
+      bottom: 24px;
+      right: 24px;
+      background: var(--green);
+      color: #04110c;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: 0.25s ease;
+      z-index: 300;
     }
 
-    .feedback-fab {
-      background: linear-gradient(90deg, var(--accent-2), var(--accent));
-      color: #06101f;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 18px;
-      font-weight: 800;
-      box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 35%, transparent);
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .feedback-box {
-      width: min(340px, calc(100vw - 32px));
-      padding: 16px;
-      display: grid;
-      gap: 10px;
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
     }
-
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <canvas id="snowCanvas"></canvas>
 
-  <div class="wrap">
-    <header class="glass hero">
-      <div>
-        <span class="badge">DELTA BYPASS HUB</span>
-        <h1 id="uiWelcome">Welcome to Delta Bypass Hub</h1>
-        <p class="sub" id="uiSub">Select a script category below to jump smoothly or join our Discord server.</p>
+  <!-- Top Navigation -->
+  <nav class="navbar">
+    <div class="brand">DELTA BYPASS HUB</div>
+    <div class="nav-actions">
+      <!-- Replace # with your real Discord invite link -->
+      <a href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" class="btn btn-discord" data-i18n="discordBtn">
+        💬 Discord Server
+      </a>
+      <a href="#free-read" class="btn btn-free" data-i18n="freeReadBtn">
+        📖 Free Read
+      </a>
+      <button class="btn btn-add" onclick="openModal()" data-i18n="addScriptBtn">
+        + Add Script
+      </button>
+      <select class="lang-select" id="langSelect" onchange="changeLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="hi">हिंदी (Hindi)</option>
+        <option value="hinglish">Hinglish</option>
+        <option value="es">Español</option>
+        <option value="pt">Português</option>
+        <option value="ar">العربية</option>
+      </select>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <h1 data-i18n="heroTitle">Welcome to Delta Bypass Hub</h1>
+    <p data-i18n="heroSub">Click any category below to smoothly jump to the latest working scripts. Copy with one click!</p>
+  </header>
+
+  <!-- Smooth Jump Category Buttons -->
+  <div class="jump-bar" id="jumpBar">
+    <!-- Auto-generated by JS -->
+  </div>
+
+  <!-- Scripts Container -->
+  <main class="container">
+    <div id="categoriesContainer"></div>
+
+    <!-- Free Read / Guide Section -->
+    <section id="free-read" class="category-section">
+      <div class="category-header">
+        <div class="category-title" data-i18n="freeReadTitle">📖 Free Read & How to Use</div>
       </div>
-      <div class="row">
-        <a class="btn-link discord-btn" href="https://discord.gg/XTYteZsD56" target="_blank" rel="noopener noreferrer">
-          Join Discord
-        </a>
-
-        <div class="theme-box" title="Change theme color on your phone only">
-          <span>Theme</span>
-          <input id="themePicker" type="color" value="#38bdf8" aria-label="Theme color" />
-          <button type="button" class="swatch" data-theme="#38bdf8|#7c5cff|#0b1324" style="background:#38bdf8" title="Blue Dark"></button>
-          <button type="button" class="swatch" data-theme="#a855f7|#ec4899|#160b24" style="background:#a855f7" title="Purple Neon"></button>
-          <button type="button" class="swatch" data-theme="#22c55e|#06b6d4|#071d18" style="background:#22c55e" title="Emerald Dark"></button>
-          <button type="button" class="swatch" data-theme="#f97316|#ef4444|#220b0d" style="background:#ef4444" title="Crimson Dark"></button>
-        </div>
-
-        <button type="button" id="toggleSnowBtn">Snow: ON</button>
-        <select id="langSelect" aria-label="Language">
-          <option value="en">English (US)</option>
-          <option value="es">Español</option>
-          <option value="fr">Français</option>
-          <option value="de">Deutsch</option>
-          <option value="pt">Português</option>
-          <option value="it">Italiano</option>
-          <option value="ja">日本語</option>
-          <option value="ko">한국어</option>
-          <option value="ar">العربية</option>
-          <option value="ru">Русский</option>
-        </select>
-        <button type="button" id="toggleOwnerBtn" class="primary">Owner Mode: OFF</button>
-      </div>
-    </header>
-
-    <nav id="catJumpBar" class="glass cat-bar" aria-label="Script Categories"></nav>
-
-    <section id="ownerPanel" class="glass card hidden">
-      <h2>1. Create Script Category</h2>
-      <div class="grid-3">
-        <input id="newCatName" placeholder="e.g. Blox Fruits / Rivals / Delta Bypass" />
-        <input id="newCatIcon" value="HUB" maxlength="8" placeholder="Tag" />
-        <input id="newCatDesc" placeholder="Short note (optional)" />
-        <button type="button" id="addCatBtn" class="primary">+ Add Category</button>
-      </div>
-
-      <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
-
-      <h2>2. Add Character & Script Line</h2>
-      <div class="grid-2">
-        <label>
-          <span>Select Category</span>
-          <select id="targetCatSelect"></select>
-        </label>
-        <div class="grid-2">
-          <label>
-            <span>Character / Author Name</span>
-            <input id="charInput" placeholder="e.g. Luffy / Delta Team" />
-          </label>
-          <label>
-            <span>Tag</span>
-            <input id="avatarInput" value="ID" maxlength="8" />
-          </label>
-        </div>
-      </div>
-
-      <label>
-        <span>Script Line (Paste or type)</span>
-        <textarea id="lineInput" rows="3" placeholder="Paste script or note..."></textarea>
-      </label>
-
-      <div class="row">
-        <button type="button" id="addLineBtn" class="ok">+ Add Line</button>
-        <button type="button" id="exportBtn">Export JSON</button>
-        <button type="button" id="importBtn">Import JSON</button>
-        <input id="importFile" type="file" accept=".json" class="hidden" />
+      <div class="script-card">
+        <div class="script-name" data-i18n="freeReadCardTitle">Delta Bypass Hub Guide</div>
+        <p class="script-desc" data-i18n="freeReadDesc">
+          1. Select your game category from the top jump bar.<br>
+          2. Click "Copy Script" to copy the loadstring.<br>
+          3. Paste it into your executor and run.<br>
+          4. Join our Discord server for updates, key bypass help, and new scripts!
+        </p>
       </div>
     </section>
+  </main>
 
-    <main id="sectionsContainer" class="sections"></main>
+  <footer>
+    © 2026 Delta Bypass Hub • Hosted on GitHub Pages
+  </footer>
 
-    <footer class="glass">
+  <!-- Add Script Modal -->
+  <div class="modal-backdrop" id="scriptModal">
+    <div class="modal">
+      <h2 data-i18n="modalTitle">Add New Script</h2>
       <div>
-        <div id="uiFooterTitle" style="font-weight:700;">Official Delta Bypass Hub Server</div>
-        <div class="sub">https://discord.gg/XTYteZsD56</div>
+        <label data-i18n="labelCat">Category</label>
+        <input type="text" id="newCat" placeholder="e.g. Blox Fruits, Steal a Break, Rivals" list="catSuggestions" />
+        <datalist id="catSuggestions"></datalist>
       </div>
-      <div class="row">
-        <a class="btn-link discord-btn" href="https://discord.gg/XTYteZsD56" target="_blank" rel="noopener noreferrer">
-          Open Discord Server
-        </a>
-        <button type="button" id="copyDiscordBtn">Copy Invite</button>
+      <div>
+        <label data-i18n="labelTitle">Script Name</label>
+        <input type="text" id="newTitle" placeholder="e.g. Auto Farm Hub v2" />
       </div>
-    </footer>
+      <div>
+        <label data-i18n="labelDesc">Short Description</label>
+        <input type="text" id="newDesc" placeholder="e.g. Keyless, Auto Raid, Fast Attack" />
+      </div>
+      <div>
+        <label data-i18n="labelCode">Script Code</label>
+        <textarea id="newCode" placeholder='loadstring(game:HttpGet("..."))()'></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" style="background:#1e293b;color:#fff;" onclick="closeModal()" data-i18n="cancelBtn">Cancel</button>
+        <button class="btn btn-add" onclick="saveNewScript()" data-i18n="saveBtn">Save Script</button>
+      </div>
+    </div>
   </div>
 
-  <div class="corner-feedback">
-    <div id="feedbackBox" class="glass feedback-box hidden">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>Feedback</strong>
-        <button type="button" id="closeFeedbackBtn" style="padding:4px 9px;font-size:0.78rem;">X</button>
-      </div>
-      <select id="fbRating">
-        <option value="5/5">Rating: 5/5</option>
-        <option value="4/5">Rating: 4/5</option>
-        <option value="3/5">Rating: 3/5</option>
-        <option value="2/5">Rating: 2/5</option>
-        <option value="1/5">Rating: 1/5</option>
-      </select>
-      <input id="fbUser" placeholder="Your name / Discord tag (optional)" />
-      <textarea id="fbText" rows="3" placeholder="Write your feedback or bug report..."></textarea>
-      <div class="row">
-        <button type="button" id="sendFeedbackBtn" class="ok" style="flex:1;">Save & Copy</button>
-      </div>
-      <div id="fbStatus" class="sub"></div>
-    </div>
-    <button type="button" id="openFeedbackBtn" class="feedback-fab">Feedback</button>
-  </div>
+  <div class="toast" id="toast">Copied!</div>
 
   <script>
-    (function () {
-      const DISCORD_URL = "https://discord.gg/XTYteZsD56";
-      const STORAGE_KEY = "delta_bypass_hub_v4";
-      const THEME_KEY = "delta_hub_theme_v3";
-
-      const $ = (id) => document.getElementById(id);
-      const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({
-        "&": "&", "<": "&lt;", ">": "&gt;", '"': """, "'": "'"
-      }[m]));
-
-      function safeRead(key, fallback) {
-        try {
-          const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
-        } catch (_) {
-          return fallback;
-        }
+    // Default Scripts (Edit these directly in GitHub to make them permanent for all visitors)
+    const defaultScripts = [
+      {
+        id: 1,
+        category: "Blox Fruits",
+        title: "Blox Fruits Auto Farm (Keyless)",
+        desc: "Auto Farm Level, Auto Raid, ESP & Sea Events.",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/bloxfruits.lua"))()'
+      },
+      {
+        id: 2,
+        category: "Steal a Break",
+        title: "Steal a Break OP Script",
+        desc: "Auto Collect, Speed Boost & Teleport.",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/stealabreak.lua"))()'
+      },
+      {
+        id: 3,
+        category: "Rivals",
+        title: "Rivals Aimbot & ESP",
+        desc: "Smooth Aim, Silent Aim, Box ESP.",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/rivals.lua"))()'
+      },
+      {
+        id: 4,
+        category: "Murder Mystery 2",
+        title: "MM2 Auto Coin & Role ESP",
+        desc: "Shows Murderer/Sheriff and auto farms coins.",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/mm2.lua"))()'
       }
-      function safeWrite(key, val) {
-        try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
-      }
+    ];
 
-      function applyTheme(accent, accent2 = "#7c5cff", bg2 = "#0b1324") {
-        document.documentElement.style.setProperty("--accent", accent);
-        document.documentElement.style.setProperty("--accent-2", accent2);
-        document.documentElement.style.setProperty("--bg-2", bg2);
-        if ($("themePicker")) $("themePicker").value = accent;
-        safeWrite(THEME_KEY, { accent, accent2, bg2 });
+    // Translations
+    const translations = {
+      en: {
+        discordBtn: "💬 Discord Server",
+        freeReadBtn: "📖 Free Read",
+        addScriptBtn: "+ Add Script",
+        heroTitle: "Welcome to Delta Bypass Hub",
+        heroSub: "Click any category below to smoothly jump to the latest working scripts. Copy with one click!",
+        copyBtn: "Copy Script",
+        copied: "Script Copied!",
+        freeReadTitle: "📖 Free Read & How to Use",
+        freeReadCardTitle: "Delta Bypass Hub Guide",
+        freeReadDesc: "1. Select your game category from the top jump bar.<br>2. Click 'Copy Script' to copy the loadstring.<br>3. Paste it into your executor and run.<br>4. Join our Discord server for updates & new scripts!",
+        modalTitle: "Add New Script",
+        labelCat: "Category",
+        labelTitle: "Script Name",
+        labelDesc: "Short Description",
+        labelCode: "Script Code",
+        cancelBtn: "Cancel",
+        saveBtn: "Save Script"
+      },
+      hi: {
+        discordBtn: "💬 डिस्कॉर्ड सर्वर",
+        freeReadBtn: "📖 फ्री रीड",
+        addScriptBtn: "+ स्क्रिप्ट जोड़ें",
+        heroTitle: "वेलकम टू डेल्टा बाइपास हब",
+        heroSub: "नीचे किसी भी कैटेगरी पर क्लिक करें और स्मूथली उस स्क्रिप्ट पर जंप करें। एक क्लिक में कॉपी करें!",
+        copyBtn: "स्क्रिप्ट कॉपी करें",
+        copied: "स्क्रिप्ट कॉपी हो गई!",
+        freeReadTitle: "📖 फ्री रीड और इस्तेमाल कैसे करें",
+        freeReadCardTitle: "डेल्टा बाइपास हब गाइड",
+        freeReadDesc: "1. ऊपर दी गई कैटेगरी से अपना गेम चुनें।<br>2. 'स्क्रिप्ट कॉपी करें' बटन दबाएँ।<br>3. अपने एक्ज़ीक्यूटर में पेस्ट करें और चलाएँ।<br>4. नई स्क्रिप्ट और अपडेट के लिए हमारा डिस्कॉर्ड सर्वर जॉइन करें!",
+        modalTitle: "नई स्क्रिप्ट जोड़ें",
+        labelCat: "कैटेगरी",
+        labelTitle: "स्क्रिप्ट का नाम",
+        labelDesc: "छोटा विवरण",
+        labelCode: "स्क्रिप्ट कोड",
+        cancelBtn: "बंद करें",
+        saveBtn: "सेव करें"
+      },
+      hinglish: {
+        discordBtn: "💬 Discord Server",
+        freeReadBtn: "📖 Free Read",
+        addScriptBtn: "+ Script Add Karein",
+        heroTitle: "Welcome to Delta Bypass Hub",
+        heroSub: "Kisi bhi category par click karein aur smoothly us script par jump karein. Ek click mein copy karein!",
+        copyBtn: "Copy Script",
+        copied: "Script Copy Ho Gayi!",
+        freeReadTitle: "📖 Free Read & Kaise Use Karein",
+        freeReadCardTitle: "Delta Bypass Hub Guide",
+        freeReadDesc: "1. Upar di gayi category se apna game choose karein.<br>2. 'Copy Script' button par click karein.<br>3. Apne executor mein paste karke run karein.<br>4. Latest updates ke liye hamara Discord join karein!",
+        modalTitle: "Nayi Script Add Karein",
+        labelCat: "Category",
+        labelTitle: "Script Name",
+        labelDesc: "Short Description",
+        labelCode: "Script Code",
+        cancelBtn: "Cancel",
+        saveBtn: "Save Script"
+      },
+      es: {
+        discordBtn: "💬 Servidor Discord",
+        freeReadBtn: "📖 Lectura Gratis",
+        addScriptBtn: "+ Añadir Script",
+        heroTitle: "Bienvenido a Delta Bypass Hub",
+        heroSub: "Haz clic en cualquier categoría para saltar suavemente a los scripts.",
+        copyBtn: "Copiar Script",
+        copied: "¡Script Copiado!",
+        freeReadTitle: "📖 Lectura Gratis y Guía",
+        freeReadCardTitle: "Guía de Delta Bypass Hub",
+        freeReadDesc: "1. Selecciona tu categoría arriba.<br>2. Haz clic en 'Copiar Script'.<br>3. Pégalo en tu ejecutor y úsalo.<br>4. ¡Únete a nuestro Discord para más updates!",
+        modalTitle: "Añadir Nuevo Script",
+        labelCat: "Categoría",
+        labelTitle: "Nombre del Script",
+        labelDesc: "Descripción",
+        labelCode: "Código",
+        cancelBtn: "Cancelar",
+        saveBtn: "Guardar"
+      },
+      pt: {
+        discordBtn: "💬 Servidor Discord",
+        freeReadBtn: "📖 Leitura Grátis",
+        addScriptBtn: "+ Adicionar Script",
+        heroTitle: "Bem-vindo ao Delta Bypass Hub",
+        heroSub: "Clique em qualquer categoria para pular suavemente para os scripts.",
+        copyBtn: "Copiar Script",
+        copied: "Script Copiado!",
+        freeReadTitle: "📖 Leitura Grátis e Como Usar",
+        freeReadCardTitle: "Guia Delta Bypass Hub",
+        freeReadDesc: "1. Escolha a categoria no topo.<br>2. Clique em 'Copiar Script'.<br>3. Cole no seu executor.<br>4. Entre no nosso Discord!",
+        modalTitle: "Adicionar Script",
+        labelCat: "Categoria",
+        labelTitle: "Nome do Script",
+        labelDesc: "Descrição",
+        labelCode: "Código",
+        cancelBtn: "Cancelar",
+        saveBtn: "Salvar"
+      },
+      ar: {
+        discordBtn: "💬 سيرفر ديسكورد",
+        freeReadBtn: "📖 قراءة مجانية",
+        addScriptBtn: "+ إضافة سكربت",
+        heroTitle: "مرحبًا بكم في Delta Bypass Hub",
+        heroSub: "انقر على أي فئة أدناه للانتقال بسلاسة إلى أحدث السكربتات.",
+        copyBtn: "نسخ السكربت",
+        copied: "تم النسخ!",
+        freeReadTitle: "📖 قراءة مجانية وطريقة الاستخدام",
+        freeReadCardTitle: "دليل Delta Bypass Hub",
+        freeReadDesc: "1. اختر الفئة من الأعلى.<br>2. انقر على 'نسخ السكربت'.<br>3. الصقه في المشغل الخاص بك.<br>4. انضم إلى سيرفر الديسكورد!",
+        modalTitle: "إضافة سكربت جديد",
+        labelCat: "الفئة",
+        labelTitle: "اسم السكربت",
+        labelDesc: "وصف قصير",
+        labelCode: "كود السكربت",
+        cancelBtn: "إلغاء",
+        saveBtn: "حفظ"
       }
-      const savedTheme = safeRead(THEME_KEY, null);
-      if (savedTheme && savedTheme.accent) {
-        applyTheme(savedTheme.accent, savedTheme.accent2 || "#7c5cff", savedTheme.bg2 || "#0b1324");
-      }
+    };
 
-      /* Snowfall Canvas */
-      const canvas = $("snowCanvas");
-      const ctx = canvas.getContext("2d");
-      let snowEnabled = true;
+    let currentLang = localStorage.getItem("dbh_lang") || "en";
+    let scripts = JSON.parse(localStorage.getItem("dbh_scripts")) || defaultScripts;
 
-      function initSnowCanvas() {
-        if (!canvas) return;
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
+    function slugify(text) {
+      return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    }
 
-      let flakes = [];
-      function resetFlakes() {
-        if (!canvas) return;
-        flakes = Array.from({ length: 85 }, () => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: Math.random() * 2.4 + 1,
-          vy: Math.random() * 1.0 + 0.4,
-          vx: Math.random() * 0.5 - 0.25,
-          o: Math.random() * 0.55 + 0.3
-        }));
-      }
+    function render() {
+      const jumpBar = document.getElementById("jumpBar");
+      const container = document.getElementById("categoriesContainer");
+      const catSuggestions = document.getElementById("catSuggestions");
 
-      function loopSnow() {
-        if (!canvas) return;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        if (snowEnabled) {
-          flakes.forEach((f) => {
-            f.y += f.vy;
-            f.x += f.vx;
-            if (f.y > canvas.height) { f.y = -4; f.x = Math.random() * canvas.width; }
-            if (f.x > canvas.width) { f.x = 0; }
-            if (f.x < 0) { f.x = canvas.width; }
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(224,242,254,${f.o})`;
-            ctx.fill();
-          });
-        }
-        requestAnimationFrame(loopSnow);
-      }
+      jumpBar.innerHTML = "";
+      container.innerHTML = "";
+      catSuggestions.innerHTML = "";
 
-      window.addEventListener("resize", () => {
-        initSnowCanvas();
-        resetFlakes();
+      const grouped = {};
+      scripts.forEach(s => {
+        if (!grouped[s.category]) grouped[s.category] = [];
+        grouped[s.category].push(s);
       });
 
-      initSnowCanvas();
-      resetFlakes();
-      loopSnow();
+      const t = translations[currentLang];
 
-      /* Translations */
-      const I18N = {
-        en: { welcome: "Welcome to Delta Bypass Hub", sub: "Select a script category below to jump smoothly or join our Discord server.", copy: "Copy", delCat: "Delete", empty: "No scripts added in this category yet.", footer: "Official Delta Bypass Hub Server" },
-        es: { welcome: "Bienvenido a Delta Bypass Hub", sub: "Elige una categoría para bajar o únete a nuestro Discord.", copy: "Copiar", delCat: "Eliminar", empty: "Aún no hay scripts en esta categoría.", footer: "Servidor oficial de Delta Bypass Hub" },
-        fr: { welcome: "Bienvenue sur Delta Bypass Hub", sub: "Choisissez une catégorie pour défiler ou rejoignez Discord.", copy: "Copier", delCat: "Supprimer", empty: "Aucun script dans cette catégorie.", footer: "Serveur officiel Delta Bypass Hub" },
-        de: { welcome: "Willkommen bei Delta Bypass Hub", sub: "Wähle eine Kategorie für schnelles Scrollen oder tritt Discord bei.", copy: "Kopieren", delCat: "Löschen", empty: "Noch keine Skripte in dieser Kategorie.", footer: "Offizieller Delta Bypass Hub Server" },
-        pt: { welcome: "Bem-vindo ao Delta Bypass Hub", sub: "Escolha uma categoria para rolar ou entre no Discord.", copy: "Copiar", delCat: "Excluir", empty: "Nenhum script nesta categoria ainda.", footer: "Servidor oficial Delta Bypass Hub" },
-        it: { welcome: "Benvenuti su Delta Bypass Hub", sub: "Seleziona una categoria per scorrere o unisciti a Discord.", copy: "Copia", delCat: "Elimina", empty: "Nessuno script in questa categoria.", footer: "Server ufficiale Delta Bypass Hub" },
-        ja: { welcome: "Delta Bypass Hub へようこそ", sub: "カテゴリを選択して移動するか、Discordに参加してください。", copy: "コピー", delCat: "削除", empty: "このカテゴリにはまだスクリプトがありません。", footer: "公式 Delta Bypass Hub サーバー" },
-        ko: { welcome: "Delta Bypass Hub에 오신 것을 환영합니다", sub: "카테고리를 눌러 이동하거나 Discord에 참여하세요.", copy: "복사", delCat: "삭제", empty: "이 카테고리에 아직 스크립트가 없습니다.", footer: "공식 Delta Bypass Hub 서버" },
-        ar: { welcome: "مرحبًا بك في Delta Bypass Hub", sub: "اختر فئة للانتقال السريع أو انضم إلى Discord.", copy: "نسخ", delCat: "حذف", empty: "لا توجد سكربتات في هذه الفئة بعد.", footer: "خادم Delta Bypass Hub الرسمي" },
-        ru: { welcome: "Добро пожаловать в Delta Bypass Hub", sub: "Выберите категорию для перехода или зайдите в Discord.", copy: "Копировать", delCat: "Удалить", empty: "В этой категории пока нет скриптов.", footer: "Официальный сервер Delta Bypass Hub" }
-      };
+      Object.keys(grouped).forEach(cat => {
+        const id = "cat-" + slugify(cat);
 
-      const slug = (s) => "sec-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Math.random().toString(36).slice(2, 6);
+        // Add suggestion
+        const opt = document.createElement("option");
+        opt.value = cat;
+        catSuggestions.appendChild(opt);
 
-      let state = safeRead(STORAGE_KEY, null);
-      if (!state || !Array.isArray(state.categories)) {
-        state = {
-          lang: "en",
-          ownerMode: false,
-          categories: [
-            {
-              id: "sec-delta-scripts",
-              name: "Delta Scripts",
-              icon: "DBH",
-              desc: "Click to jump and copy added scripts",
-              lines: [
-                { avatar: "HUB", character: "Delta Team", text: "Turn on Owner Mode to add categories and scripts." }
-              ]
-            }
-          ]
-        };
-      }
+        // Add smooth jump button
+        const jumpBtn = document.createElement("a");
+        jumpBtn.href = "#" + id;
+        jumpBtn.className = "jump-btn";
+        jumpBtn.textContent = cat;
+        jumpBar.appendChild(jumpBtn);
 
-      function save() { safeWrite(STORAGE_KEY, state); }
-
-      function applyUI() {
-        const t = I18N[state.lang] || I18N.en;
-        document.documentElement.lang = state.lang;
-        document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
-        $("uiWelcome").textContent = t.welcome;
-        $("uiSub").textContent = t.sub;
-        $("uiFooterTitle").textContent = t.footer;
-        if ($("langSelect")) $("langSelect").value = state.lang;
-        if ($("ownerPanel")) $("ownerPanel").classList.toggle("hidden", !state.ownerMode);
-        if ($("toggleOwnerBtn")) $("toggleOwnerBtn").textContent = `Owner Mode: ${state.ownerMode ? "ON" : "OFF"}`;
-        if ($("toggleSnowBtn")) $("toggleSnowBtn").textContent = `Snow: ${snowEnabled ? "ON" : "OFF"}`;
-      }
-
-      function renderAll() {
-        const t = I1
+        // C
