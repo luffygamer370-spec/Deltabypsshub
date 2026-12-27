@@ -399,12 +399,12 @@
   <script>
     (function () {
       const DISCORD_URL = "https://discord.gg/XTYteZsD56";
-      const STORAGE_KEY = "delta_bypass_hub_v2";
-      const THEME_KEY = "delta_hub_theme_v1";
+      const STORAGE_KEY = "delta_bypass_hub_v3";
+      const THEME_KEY = "delta_hub_theme_v2";
 
       const $ = (id) => document.getElementById(id);
       const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        "&": "&", "<": "&lt;", ">": "&gt;", '"': """, "'": "'"
       }[m]));
 
       function safeRead(key, fallback) {
@@ -419,7 +419,6 @@
         try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
       }
 
-      /* Theme (per-device only) */
       function applyTheme(accent, accent2 = "#7c5cff", bg2 = "#0b1324") {
         document.documentElement.style.setProperty("--accent", accent);
         document.documentElement.style.setProperty("--accent-2", accent2);
@@ -432,13 +431,14 @@
         applyTheme(savedTheme.accent, savedTheme.accent2 || "#7c5cff", savedTheme.bg2 || "#0b1324");
       }
 
-      /* Snowfall */
+      /* Snowfall Canvas */
       const canvas = $("snowCanvas");
       const ctx = canvas.getContext("2d");
       let snowEnabled = true;
       let flakes = [];
 
       function resizeSnow() {
+        if (!canvas) return;
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
         flakes = Array.from({ length: 85 }, () => ({
@@ -451,13 +451,15 @@
         }));
       }
       function loopSnow() {
+        if (!canvas) return;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         if (snowEnabled) {
           flakes.forEach((f) => {
-            f.y += f.vy; f.x += f.vx;
+            f.y += f.vy;
+            f.x += f.vx;
             if (f.y > canvas.height) { f.y = -4; f.x = Math.random() * canvas.width; }
-            if (f.x > canvas.width) f.x = 0;
-            if (f.x < 0) f.x = canvas.width;
+            if (f.x > canvas.width) { f.x = 0; }
+            if (f.x < 0) { f.x = canvas.width; }
             ctx.beginPath();
             ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(224,242,254,${f.o})`;
@@ -470,6 +472,7 @@
       resizeSnow();
       loopSnow();
 
+      /* Translations */
       const I18N = {
         en: { welcome: "Welcome to Delta Bypass Hub", sub: "Select a script category below to jump smoothly or join our Discord server.", copy: "Copy", delCat: "Delete", empty: "No scripts added in this category yet.", footer: "Official Delta Bypass Hub Server" },
         es: { welcome: "Bienvenido a Delta Bypass Hub", sub: "Elige una categoría para bajar o únete a nuestro Discord.", copy: "Copiar", delCat: "Eliminar", empty: "Aún no hay scripts en esta categoría.", footer: "Servidor oficial de Delta Bypass Hub" },
@@ -513,21 +516,14 @@
         $("uiWelcome").textContent = t.welcome;
         $("uiSub").textContent = t.sub;
         $("uiFooterTitle").textContent = t.footer;
-        $("langSelect").value = state.lang;
-        $("ownerPanel").classList.toggle("hidden", !state.ownerMode);
-        $("toggleOwnerBtn").textContent = `Owner Mode: ${state.ownerMode ? "ON" : "OFF"}`;
-        $("toggleSnowBtn").textContent = `Snow: ${snowEnabled ? "ON" : "OFF"}`;
+        if ($("langSelect")) $("langSelect").value = state.lang;
+        if ($("ownerPanel")) $("ownerPanel").classList.toggle("hidden", !state.ownerMode);
+        if ($("toggleOwnerBtn")) $("toggleOwnerBtn").textContent = `Owner Mode: ${state.ownerMode ? "ON" : "OFF"}`;
+        if ($("toggleSnowBtn")) $("toggleSnowBtn").textContent = `Snow: ${snowEnabled ? "ON" : "OFF"}`;
       }
 
       function renderAll() {
         const t = I18N[state.lang] || I18N.en;
         const bar = $("catJumpBar");
         const select = $("targetCatSelect");
-        const container = $("sectionsContainer");
-
-        const prevSel = select.value;
-        bar.innerHTML = "";
-        select.innerHTML = "";
-        container.innerHTML = "";
-
-        state.c
+        const container = $("sectionsContainer
