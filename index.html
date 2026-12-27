@@ -3,252 +3,487 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Script Vault — Showcase Hub</title>
+  <title>Owner Script Studio — Multi-Lang & Emoji</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --card: #131822;
-      --card-border: #232b3b;
-      --text: #eef2f7;
-      --muted: #9aa6b8;
+      --bg: #090c12;
+      --panel: #111724;
+      --panel-2: #161f30;
+      --border: #253149;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
       --accent: #7c5cff;
       --accent-2: #00d4ff;
       --ok: #22c55e;
+      --warn: #f59e0b;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #171d2c 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top, #172036 0%, var(--bg) 60%);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.5;
+      padding: 16px;
     }
 
+    .wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 14px; }
+
     header {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 28px 18px 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
       justify-content: space-between;
     }
 
-    .brand h1 {
-      font-size: 1.5rem;
-      letter-spacing: 0.3px;
-      background: linear-gradient(90deg, var(--text), var(--accent-2));
+    h1 {
+      font-size: 1.35rem;
+      background: linear-gradient(90deg, #fff, var(--accent-2));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    .sub { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
 
-    .brand p { color: var(--muted); font-size: 0.9rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    .controls {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 8px 18px 20px;
-      display: flex;
-      flex-wrap: wrap;
+    select, input, textarea, button {
+      font-family: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    select, input, textarea {
+      background: var(--panel-2);
+      padding: 10px 12px;
+      outline: none;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+
+    button {
+      background: var(--panel-2);
+      padding: 9px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+    button:hover { border-color: var(--accent-2); }
+    button.primary {
+      background: linear-gradient(90deg, var(--accent), #5842e8);
+      border: none;
+    }
+    button.ok { background: var(--ok); color: #052e16; border: none; }
+    button.ghost { background: transparent; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: grid;
       gap: 10px;
     }
 
-    input, select {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.95rem;
-      outline: none;
-    }
+    .card h2 { font-size: 1rem; color: #e2e8f0; }
+    label { font-size: 0.8rem; color: var(--muted); display: grid; gap: 5px; }
 
-    input { flex: 1 1 240px; }
-    input:focus, select:focus { border-color: var(--accent); }
-
-    main {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 18px 48px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 18px;
+    .emoji-bar {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+    .emoji-btn {
+      padding: 5px 8px;
+      font-size: 1.05rem;
+      border-radius: 8px;
+      background: var(--panel-2);
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
+    .lines { display: grid; gap: 10px; }
+    .line {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: grid;
+      gap: 6px;
     }
-
-    .top {
+    .line-top {
       display: flex;
       justify-content: space-between;
-      align-items: start;
+      align-items: center;
       gap: 8px;
     }
+    .char { font-weight: 700; color: var(--accent-2); }
+    .line-text { white-space: pre-wrap; line-height: 1.5; }
+    .line-actions { display: flex; gap: 6px; }
+    .line-actions button { padding: 5px 9px; font-size: 0.78rem; }
 
-    .tag {
-      font-size: 0.75rem;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(124, 92, 255, 0.16);
-      color: #c7b8ff;
-      border: 1px solid rgba(124, 92, 255, 0.35);
-      white-space: nowrap;
-    }
-
-    .desc { color: var(--muted); font-size: 0.9rem; }
-
-    pre {
-      background: #090c12;
-      border: 1px solid #1e2636;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.8rem;
-      color: #a5f3fc;
-      overflow-x: auto;
-    }
-
-    .actions {
-      margin-top: auto;
-      display: flex;
-      gap: 8px;
-    }
-
-    button {
-      flex: 1;
-      cursor: pointer;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      background: linear-gradient(90deg, var(--accent), #5b45e0);
-      color: #fff;
-    }
-
-    button.copied { background: var(--ok); color: #052e16; }
-
-    footer {
-      text-align: center;
+    .notice {
+      font-size: 0.82rem;
       color: var(--muted);
-      font-size: 0.85rem;
-      padding: 20px;
-      border-top: 1px solid var(--card-border);
+      background: rgba(124, 92, 255, 0.1);
+      border: 1px solid rgba(124, 92, 255, 0.3);
+      padding: 10px 12px;
+      border-radius: 12px;
     }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <h1>Script Vault</h1>
-      <p>Fast copy-paste showcase hub — GitHub Pages ready</p>
-    </div>
-  </header>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 id="uiTitle">Owner Script Studio</h1>
+        <p class="sub" id="uiSub">Line-by-line character script editor + Multi-language + Emoji pack</p>
+      </div>
+      <div class="row">
+        <select id="langSelect" aria-label="Language">
+          <option value="hi">🇮🇳 हिन्दी (HI)</option>
+          <option value="en">🇬🇧 English (EN)</option>
+          <option value="ja">🇯🇵 日本語 (JA)</option>
+          <option value="es">🇪🇸 Español (ES)</option>
+          <option value="ar">🇸🇦 العربية (AR)</option>
+        </select>
+        <button id="toggleOwnerBtn" class="primary">Owner Mode: ON</button>
+      </div>
+    </header>
 
-  <section class="controls">
-    <input id="search" type="search" placeholder="Script या game नाम खोजें..." />
-    <select id="category">
-      <option value="all">सभी Categories</option>
-      <option value="Utility">Utility</option>
-      <option value="Showcase">Showcase</option>
-      <option value="Tools">Tools</option>
-    </select>
-  </section>
+    <section id="ownerPanel" class="card">
+      <h2 id="uiOwnerHeading">Add Character & Line</h2>
 
-  <main id="grid"></main>
+      <div class="grid-2">
+        <label>
+          <span id="lblChar">Character Name</span>
+          <input id="charInput" placeholder="e.g. Luffy / Narrator / Sensei" />
+        </label>
+        <label>
+          <span id="lblAvatar">Character Emoji / Tag</span>
+          <input id="avatarInput" value="🏴‍☠️" maxlength="8" />
+        </label>
+      </div>
 
-  <footer>GitHub Pages से होस्टेड • अपना डेटा नीचे `SCRIPTS` लिस्ट में बदलें</footer>
+      <label>
+        <span id="lblLine">Script Line (Paste or type line-by-line)</span>
+        <textarea id="lineInput" rows="3" placeholder="Write dialogue or paste a line..."></textarea>
+      </label>
+
+      <div class="row">
+        <button id="addLineBtn" class="ok">+ Add Line</button>
+        <button id="clearBtn" class="ghost">Clear</button>
+        <button id="exportBtn">Export JSON</button>
+        <button id="importBtn">Import JSON</button>
+        <input id="importFile" type="file" accept=".json" class="hidden" />
+      </div>
+
+      <div>
+        <p class="sub" style="margin-bottom:6px;" id="lblEmoji">Quick Emoji Pack (tap to insert into line):</p>
+        <div id="emojiBar" class="emoji-bar"></div>
+      </div>
+
+      <p class="notice" id="uiNotice">
+        GitHub Pages static hosting note: Your lines save in this browser automatically. To share updates with everyone on GitHub, click Export JSON and save it in your repo.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="row" style="justify-content:space-between;">
+        <h2 id="uiScriptHeading">Script Lines</h2>
+        <button id="copyAllBtn">Copy All Lines</button>
+      </div>
+      <div id="linesList" class="lines"></div>
+    </section>
+  </div>
 
   <script>
-    const SCRIPTS = [
-      {
-        title: "Auto Farm Hub v2",
-        category: "Showcase",
-        desc: "Clean UI loader with FPS boost toggle and server hop.",
-        code: 'loadstring(game:HttpGet("https://example.com/autofarm.lua"))()'
+    const I18N = {
+      hi: {
+        title: "Owner Script Studio",
+        sub: "लाइन-बाय-लाइन कैरेक्टर स्क्रिप्ट एडिटर + मल्टी-लैंग्वेज + इमोजी",
+        ownerHeading: "नया कैरेक्टर और लाइन जोड़ें",
+        lblChar: "कैरेक्टर का नाम",
+        lblAvatar: "कैरेक्टर इमोजी",
+        lblLine: "स्क्रिप्ट लाइन (यहाँ पेस्ट या लिखें)",
+        add: "+ लाइन जोड़ें",
+        clear: "साफ़ करें",
+        exportJson: "JSON डाउनलोड करें",
+        importJson: "JSON इम्पोर्ट करें",
+        lblEmoji: "इमोजी पैक (दबाते ही लाइन में जुड़ जाएगा):",
+        scriptHeading: "स्क्रिप्ट लाइन्स",
+        copyAll: "पूरी स्क्रिप्ट कॉपी करें",
+        notice: "नोट: GitHub Pages स्टैटिक है, इसलिए आपकी लाइन्स इस ब्राउज़र में सेव रहती हैं। सबको दिखाने के लिए JSON एक्सपोर्ट करके Repo में अपडेट करें।",
+        empty: "अभी कोई लाइन नहीं है। Owner Mode से पहली लाइन जोड़ें।"
       },
-      {
-        title: "ESP & Radar Lite",
-        category: "Tools",
-        desc: "Lightweight highlight module for quick testing.",
-        code: 'loadstring(game:HttpGet("https://example.com/esp.lua"))()'
+      en: {
+        title: "Owner Script Studio",
+        sub: "Line-by-line character script editor + Multi-language + Emoji pack",
+        ownerHeading: "Add Character & Line",
+        lblChar: "Character Name",
+        lblAvatar: "Character Emoji",
+        lblLine: "Script Line (Paste or type here)",
+        add: "+ Add Line",
+        clear: "Clear",
+        exportJson: "Export JSON",
+        importJson: "Import JSON",
+        lblEmoji: "Emoji Pack (tap to insert into line):",
+        scriptHeading: "Script Lines",
+        copyAll: "Copy All Lines",
+        notice: "Note: GitHub Pages is static, so lines save in your browser. Export JSON to publish updates for everyone.",
+        empty: "No lines yet. Add your first line in Owner Mode."
       },
-      {
-        title: "Webhook Logger Helper",
-        category: "Utility",
-        desc: "Simple status sender for testing bot alerts.",
-        code: 'print("Webhook ready - replace URL before use")'
+      ja: {
+        title: "オーナー・スクリプト・スタジオ",
+        sub: "キャラ別セリフ編集・多言語対応・絵文字パック",
+        ownerHeading: "キャラとセリフを追加",
+        lblChar: "キャラクター名",
+        lblAvatar: "キャラ絵文字",
+        lblLine: "セリフ（貼り付け・入力）",
+        add: "+ 行を追加",
+        clear: "クリア",
+        exportJson: "JSON書き出し",
+        importJson: "JSON読み込み",
+        lblEmoji: "絵文字パック（タップで挿入）:",
+        scriptHeading: "スクリプト一覧",
+        copyAll: "すべてコピー",
+        notice: "注意: GitHub Pagesは静的配信のため、ブラウザに保存されます。全員に公開するにはJSONを書き出してください。",
+        empty: "まだ行がありません。オーナーモードで追加してください。"
+      },
+      es: {
+        title: "Owner Script Studio",
+        sub: "Editor de guiones por personaje + Idiomas + Emojis",
+        ownerHeading: "Añadir personaje y línea",
+        lblChar: "Nombre del personaje",
+        lblAvatar: "Emoji del personaje",
+        lblLine: "Línea de guion (pegar o escribir)",
+        add: "+ Añadir línea",
+        clear: "Limpiar",
+        exportJson: "Exportar JSON",
+        importJson: "Importar JSON",
+        lblEmoji: "Pack de emojis (toca para insertar):",
+        scriptHeading: "Líneas del guion",
+        copyAll: "Copiar todo",
+        notice: "Nota: GitHub Pages es estático; tus líneas se guardan aquí. Exporta JSON para publicar cambios.",
+        empty: "Aún no hay líneas. Agrega una en Modo Dueño."
+      },
+      ar: {
+        title: "استوديو السكربت للمالك",
+        sub: "محرر سطور حسب الشخصية + لغات متعددة + إيموجي",
+        ownerHeading: "إضافة شخصية وسطر",
+        lblChar: "اسم الشخصية",
+        lblAvatar: "إيموجي الشخصية",
+        lblLine: "سطر السكربت (الصق أو اكتب)",
+        add: "+ إضافة سطر",
+        clear: "مسح",
+        exportJson: "تصدير JSON",
+        importJson: "استيراد JSON",
+        lblEmoji: "حزمة الإيموجي (اضغط للإدراج):",
+        scriptHeading: "أسطر السكربت",
+        copyAll: "نسخ الكل",
+        notice: "ملاحظة: GitHub Pages ثابت؛ يتم الحفظ في المتصفح. صدّر JSON لمشاركة التحديثات للجميع.",
+        empty: "لا توجد أسطر بعد. أضف سطراً من وضع المالك."
       }
+    };
+
+    const EMOJIS = [
+      "🔥","⚡","💀","👑","🎭","🎬","🎙️","📜","✨","🚀","💥","🛡️","⚔️","🗡️","🐉","🐺",
+      "🏴‍☠️","🧠","💎","🎯","🕹️","👾","🤖","🌙","☀️","❄️","🌊","🌪️","🔊","📌","✅","❌",
+      "😂","🤣","😎","🤩","😡","😭","😱","🫡","🤝","👏","🙏","💪","❤️","💜","💙","🖤"
     ];
 
-    const grid = document.getElementById("grid");
-    const search = document.getElementById("search");
-    const category = document.getElementById("category");
+    const STORAGE_KEY = "owner_script_studio_v1";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+      lang: "hi",
+      ownerMode: true,
+      lines: [
+        { id: crypto.randomUUID(), avatar: "🏴‍☠️", character: "Luffy", text: "चलो शुरू करते हैं! 🔥" },
+        { id: crypto.randomUUID(), avatar: "🎬", character: "Narrator", text: "यहाँ अपनी अगली लाइन पेस्ट करें..." }
+      ]
+    };
 
-    function render() {
-      const q = search.value.trim().toLowerCase();
-      const cat = category.value;
+    const $ = (id) => document.getElementById(id);
 
-      const filtered = SCRIPTS.filter((item) => {
-        const matchCat = cat === "all" || item.category === cat;
-        const matchQ =
-          item.title.toLowerCase().includes(q) ||
-          item.desc.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
 
-      grid.innerHTML = filtered.length
-        ? filtered
-            .map(
-              (item, idx) => `
-          <article class="card">
-            <div class="top">
-              <h3>${item.title}</h3>
-              <span class="tag">${item.category}</span>
-            </div>
-            <p class="desc">${item.desc}</p>
-            <pre><code>${item.code}</code></pre>
-            <div class="actions">
-              <button data-code="${encodeURIComponent(item.code)}" id="btn-${idx}">Copy Code</button>
-            </div>
-          </article>`
-            )
-            .join("")
-        : `<p class="desc">कोई matching script नहीं मिला।</p>`;
+    function applyLang() {
+      const t = I18N[state.lang] || I18N.hi;
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+      $("uiTitle").textContent = t.title;
+      $("uiSub").textContent = t.sub;
+      $("uiOwnerHeading").textContent = t.ownerHeading;
+      $("lblChar").textContent = t.lblChar;
+      $("lblAvatar").textContent = t.lblAvatar;
+      $("lblLine").textContent = t.lblLine;
+      $("addLineBtn").textContent = t.add;
+      $("clearBtn").textContent = t.clear;
+      $("exportBtn").textContent = t.exportJson;
+      $("importBtn").textContent = t.importJson;
+      $("lblEmoji").textContent = t.lblEmoji;
+      $("uiScriptHeading").textContent = t.scriptHeading;
+      $("copyAllBtn").textContent = t.copyAll;
+      $("uiNotice").textContent = t.notice;
+      $("langSelect").value = state.lang;
+      $("ownerPanel").classList.toggle("hidden", !state.ownerMode);
+      $("toggleOwnerBtn").textContent = `Owner Mode: ${state.ownerMode ? "ON" : "OFF"}`;
+    }
 
-      grid.querySelectorAll("button").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const text = decodeURIComponent(btn.dataset.code);
-          await navigator.clipboard.writeText(text);
-          const prev = btn.textContent;
-          btn.textContent = "Copied!";
-          btn.classList.add("copied");
-          setTimeout(() => {
-            btn.textContent = prev;
-            btn.classList.remove("copied");
-          }, 1400);
-        });
+    function buildEmojis() {
+      const bar = $("emojiBar");
+      bar.innerHTML = "";
+      EMOJIS.forEach((emo) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "emoji-btn";
+        btn.textContent = emo;
+        btn.onclick = () => {
+          const el = $("lineInput");
+          const start = el.selectionStart ?? el.value.length;
+          const end = el.selectionEnd ?? el.value.length;
+          el.value = el.value.slice(0, start) + emo + el.value.slice(end);
+          el.focus();
+          el.setSelectionRange(start + emo.length, start + emo.length);
+        };
+        bar.appendChild(btn);
       });
     }
 
-    search.addEventListener("input", render);
-    category.addEventListener("change", render);
-    render();
+    function renderLines() {
+      const t = I18N[state.lang] || I18N.hi;
+      const list = $("linesList");
+      if (!state.lines.length) {
+        list.innerHTML = `<p class="sub">${t.empty}</p>`;
+        return;
+      }
+      list.innerHTML = "";
+      state.lines.forEach((item, i) => {
+        const div = document.createElement("div");
+        div.className = "line";
+        div.innerHTML = `
+          <div class="line-top">
+            <div class="char">${item.avatar || "🎭"} ${escapeHtml(item.character || "Character")} <span class="sub">#${i + 1}</span></div>
+            <div class="line-actions">
+              <button data-copy="${i}">Copy</button>
+              ${state.ownerMode ? `
+                <button data-up="${i}">↑</button>
+                <button data-down="${i}">↓</button>
+                <button data-del="${i}">✕</button>
+              ` : ""}
+            </div>
+          </div>
+          <div class="line-text">${escapeHtml(item.text)}</div>
+        `;
+        list.appendChild(div);
+      });
+
+      list.querySelectorAll("[data-copy]").forEach((b) => {
+        b.onclick = async () => {
+          const item = state.lines[Number(b.dataset.copy)];
+          await navigator.clipboard.writeText(`${item.character}: ${item.text}`);
+          b.textContent = "Copied";
+          setTimeout(() => (b.textContent = "Copy"), 1000);
+        };
+      });
+
+      list.querySelectorAll("[data-up]").forEach((b) => {
+        b.onclick = () => {
+          const i = Number(b.dataset.up);
+          if (i > 0) {
+            [state.lines[i - 1], state.lines[i]] = [state.lines[i], state.lines[i - 1]];
+            save(); renderLines();
+          }
+        };
+      });
+
+      list.querySelectorAll("[data-down]").forEach((b) => {
+        b.onclick = () => {
+          const i = Number(b.dataset.down);
+          if (i < state.lines.length - 1) {
+            [state.lines[i + 1], state.lines[i]] = [state.lines[i], state.lines[i + 1]];
+            save(); renderLines();
+          }
+        };
+      });
+
+      list.querySelectorAll("[data-del]").forEach((b) => {
+        b.onclick = () => {
+          state.lines.splice(Number(b.dataset.del), 1);
+          save(); renderLines();
+        };
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    $("langSelect").onchange = (e) => { state.lang = e.target.value; save(); applyLang(); renderLines(); };
+    $("toggleOwnerBtn").onclick = () => { state.ownerMode = !state.ownerMode; save(); applyLang(); renderLines(); };
+
+    $("addLineBtn").onclick = () => {
+      const text = $("lineInput").value.trim();
+      if (!text) return;
+      state.lines.push({
+        id: crypto.randomUUID(),
+        character: $("charInput").value.trim() || "Character",
+        avatar: $("avatarInput").value.trim() || "🎭",
+        text
+      });
+      $("lineInput").value = "";
+      save();
+      renderLines();
+    };
+
+    $("clearBtn").onclick = () => { $("lineInput").value = ""; };
+
+    $("copyAllBtn").onclick = async () => {
+      const all = state.lines.map((x, i) => `${i + 1}. ${x.avatar} ${x.character}: ${x.text}`).join("\n");
+      await navigator.clipboard.writeText(all);
+      $("copyAllBtn").textContent = "Copied!";
+      setTimeout(() => applyLang(), 1200);
+    };
+
+    $("exportBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(state.lines, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "script-lines.json";
+      a.click();
+    };
+
+    $("importBtn").onclick = () => $("importFile").click();
+    $("importFile").onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const parsed = JSON.parse(await file.text());
+      if (Array.isArray(parsed)) {
+        state.lines = parsed;
+        save();
+        renderLines();
+      }
+    };
+
+    buildEmojis();
+    applyLang();
+    renderLines();
   </script>
 </body>
 </html>
