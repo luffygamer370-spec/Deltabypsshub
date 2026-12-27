@@ -3,37 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Owner Script Studio — Multi-Lang & Emoji</title>
+  <title>Owner Script Studio — Categories & Jump Bar</title>
   <style>
     :root {
-      --bg: #090c12;
-      --panel: #111724;
-      --panel-2: #161f30;
-      --border: #253149;
-      --text: #f1f5f9;
+      --bg: #070b14;
+      --glass: rgba(17, 25, 42, 0.66);
+      --glass-strong: rgba(20, 30, 50, 0.84);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #7c5cff;
-      --accent-2: #00d4ff;
+      --accent-2: #38bdf8;
       --ok: #22c55e;
-      --warn: #f59e0b;
+      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #172036 0%, var(--bg) 60%);
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(124, 92, 255, 0.25), transparent 60%),
+        radial-gradient(800px 480px at 90% 0%, rgba(56, 189, 248, 0.22), transparent 60%),
+        linear-gradient(180deg, #0b1222 0%, var(--bg) 100%);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px;
+      padding: 16px 14px 64px;
+      overflow-x: hidden;
     }
 
-    .wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 14px; }
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      animation: fadeUp 0.45s ease both;
+    }
 
     header {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      padding: 16px 18px;
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
@@ -42,311 +76,408 @@
     }
 
     h1 {
-      font-size: 1.35rem;
-      background: linear-gradient(90deg, #fff, var(--accent-2));
+      font-size: 1.4rem;
+      background: linear-gradient(90deg, #ffffff, var(--accent-2), #c4b5fd);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .sub { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
 
+    .sub { color: var(--muted); font-size: 0.84rem; margin-top: 2px; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* Sticky Category Jump Bar */
+    .cat-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .cat-pill {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.18s ease;
+      text-decoration: none;
+    }
+
+    .cat-pill:hover, .cat-pill.active {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #06101f;
+      border-color: transparent;
+      transform: translateY(-2px);
+    }
 
     select, input, textarea, button {
       font-family: inherit;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       color: var(--text);
       font-size: 0.92rem;
+      transition: 0.16s ease;
     }
 
     select, input, textarea {
-      background: var(--panel-2);
+      background: rgba(10, 16, 29, 0.78);
       padding: 10px 12px;
       outline: none;
     }
-    select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
 
     button {
-      background: var(--panel-2);
-      padding: 9px 12px;
+      background: rgba(25, 36, 58, 0.88);
+      padding: 9px 13px;
       cursor: pointer;
       font-weight: 600;
-      transition: 0.15s ease;
     }
-    button:hover { border-color: var(--accent-2); }
-    button.primary {
-      background: linear-gradient(90deg, var(--accent), #5842e8);
-      border: none;
-    }
-    button.ok { background: var(--ok); color: #052e16; border: none; }
-    button.ghost { background: transparent; }
+    button:hover { transform: translateY(-1px); border-color: var(--accent-2); }
+    button.primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); border: none; color: #06101f; }
+    button.ok { background: linear-gradient(90deg, #22c55e, #10b981); border: none; color: #052e16; }
+    button.danger { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.5); color: #fecaca; }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      display: grid;
-      gap: 10px;
+    .card { padding: 18px; display: grid; gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1.4fr 1fr 0.7fr auto; gap: 10px; }
+    @media (max-width: 760px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
 
-    .card h2 { font-size: 1rem; color: #e2e8f0; }
-    label { font-size: 0.8rem; color: var(--muted); display: grid; gap: 5px; }
+    label { font-size: 0.8rem; color: var(--muted); display: grid; gap: 6px; }
 
     .emoji-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
-      max-height: 120px;
-      overflow-y: auto;
-    }
-    .emoji-btn {
-      padding: 5px 8px;
-      font-size: 1.05rem;
-      border-radius: 8px;
-      background: var(--panel-2);
-    }
-
-    .lines { display: grid; gap: 10px; }
-    .line {
-      background: var(--panel-2);
+      background: rgba(7, 11, 20, 0.68);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 14px;
-      display: grid;
-      gap: 6px;
+      padding: 8px;
+      max-height: 112px;
+      overflow-y: auto;
     }
-    .line-top {
+    .emoji-btn { padding: 6px 8px; font-size: 1.05rem; border-radius: 10px; background: rgba(30, 41, 59, 0.72); }
+
+    .sections { display: grid; gap: 18px; }
+    .cat-section { scroll-margin-top: 76px; }
+    .cat-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
-    .char { font-weight: 700; color: var(--accent-2); }
-    .line-text { white-space: pre-wrap; line-height: 1.5; }
+    .cat-title { font-size: 1.2rem; font-weight: 800; color: var(--accent-2); }
+
+    .lines { display: grid; gap: 10px; margin-top: 10px; }
+    .line {
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: grid;
+      gap: 6px;
+      animation: fadeUp 0.35s ease both;
+    }
+    .line-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .char { font-weight: 700; color: #e2e8f0; }
+    .line-text { white-space: pre-wrap; line-height: 1.55; }
     .line-actions { display: flex; gap: 6px; }
     .line-actions button { padding: 5px 9px; font-size: 0.78rem; }
 
-    .notice {
-      font-size: 0.82rem;
-      color: var(--muted);
-      background: rgba(124, 92, 255, 0.1);
-      border: 1px solid rgba(124, 92, 255, 0.3);
-      padding: 10px 12px;
-      border-radius: 12px;
-    }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
+  <canvas id="snowCanvas"></canvas>
+
   <div class="wrap">
-    <header>
+    <header class="glass">
       <div>
-        <h1 id="uiTitle">Owner Script Studio</h1>
-        <p class="sub" id="uiSub">Line-by-line character script editor + Multi-language + Emoji pack</p>
+        <h1 id="uiTitle">Owner Script Studio ❄️</h1>
+        <p class="sub" id="uiSub">Categories + Instant Jump Bar + Line-by-line Character Scripts</p>
       </div>
       <div class="row">
-        <select id="langSelect" aria-label="Language">
-          <option value="hi">🇮🇳 हिन्दी (HI)</option>
-          <option value="en">🇬🇧 English (EN)</option>
-          <option value="ja">🇯🇵 日本語 (JA)</option>
-          <option value="es">🇪🇸 Español (ES)</option>
-          <option value="ar">🇸🇦 العربية (AR)</option>
+        <button id="toggleSnowBtn">❄️ Snow: ON</button>
+        <select id="langSelect">
+          <option value="hi">🇮🇳 हिन्दी</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="ja">🇯🇵 日本語</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="ar">🇸🇦 العربية</option>
         </select>
         <button id="toggleOwnerBtn" class="primary">Owner Mode: ON</button>
       </div>
     </header>
 
-    <section id="ownerPanel" class="card">
-      <h2 id="uiOwnerHeading">Add Character & Line</h2>
+    <!-- Top Jump Bar -->
+    <nav id="catJumpBar" class="glass cat-bar" aria-label="Categories"></nav>
 
+    <!-- Owner Controls -->
+    <section id="ownerPanel" class="glass card">
+      <h2 id="uiCreateCat">1. नई Category बनाएं (ऊपर तुरंत बटन जुड़ जाएगा)</h2>
+      <div class="grid-3">
+        <input id="newCatName" placeholder="e.g. Blox Fruits / Rivals / 99 Nights" />
+        <input id="newCatIcon" value="🍎" maxlength="8" placeholder="Icon" />
+        <input id="newCatDesc" placeholder="Short note (optional)" />
+        <button id="addCatBtn" class="primary">+ Add Category</button>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
+
+      <h2 id="uiAddLine">2. Category के अंदर Character & Line जोड़ें</h2>
       <div class="grid-2">
         <label>
-          <span id="lblChar">Character Name</span>
-          <input id="charInput" placeholder="e.g. Luffy / Narrator / Sensei" />
+          <span id="lblSelectCat">Category चुनें</span>
+          <select id="targetCatSelect"></select>
         </label>
-        <label>
-          <span id="lblAvatar">Character Emoji / Tag</span>
-          <input id="avatarInput" value="🏴‍☠️" maxlength="8" />
-        </label>
+        <div class="grid-2">
+          <label>
+            <span id="lblChar">Character Name</span>
+            <input id="charInput" placeholder="e.g. Luffy / Scripter" />
+          </label>
+          <label>
+            <span id="lblAvatar">Character Emoji</span>
+            <input id="avatarInput" value="🏴‍☠️" maxlength="8" />
+          </label>
+        </div>
       </div>
 
       <label>
-        <span id="lblLine">Script Line (Paste or type line-by-line)</span>
-        <textarea id="lineInput" rows="3" placeholder="Write dialogue or paste a line..."></textarea>
+        <span id="lblLine">Script Line (Paste or type)</span>
+        <textarea id="lineInput" rows="3" placeholder="Paste script line or dialogue..."></textarea>
       </label>
 
       <div class="row">
         <button id="addLineBtn" class="ok">+ Add Line</button>
-        <button id="clearBtn" class="ghost">Clear</button>
         <button id="exportBtn">Export JSON</button>
         <button id="importBtn">Import JSON</button>
         <input id="importFile" type="file" accept=".json" class="hidden" />
       </div>
 
       <div>
-        <p class="sub" style="margin-bottom:6px;" id="lblEmoji">Quick Emoji Pack (tap to insert into line):</p>
+        <p class="sub" style="margin-bottom:6px;" id="lblEmoji">Emoji Pack (tap to insert):</p>
         <div id="emojiBar" class="emoji-bar"></div>
       </div>
-
-      <p class="notice" id="uiNotice">
-        GitHub Pages static hosting note: Your lines save in this browser automatically. To share updates with everyone on GitHub, click Export JSON and save it in your repo.
-      </p>
     </section>
 
-    <section class="card">
-      <div class="row" style="justify-content:space-between;">
-        <h2 id="uiScriptHeading">Script Lines</h2>
-        <button id="copyAllBtn">Copy All Lines</button>
-      </div>
-      <div id="linesList" class="lines"></div>
-    </section>
+    <!-- All Categories & Lines -->
+    <main id="sectionsContainer" class="sections"></main>
   </div>
 
   <script>
-    const I18N = {
-      hi: {
-        title: "Owner Script Studio",
-        sub: "लाइन-बाय-लाइन कैरेक्टर स्क्रिप्ट एडिटर + मल्टी-लैंग्वेज + इमोजी",
-        ownerHeading: "नया कैरेक्टर और लाइन जोड़ें",
-        lblChar: "कैरेक्टर का नाम",
-        lblAvatar: "कैरेक्टर इमोजी",
-        lblLine: "स्क्रिप्ट लाइन (यहाँ पेस्ट या लिखें)",
-        add: "+ लाइन जोड़ें",
-        clear: "साफ़ करें",
-        exportJson: "JSON डाउनलोड करें",
-        importJson: "JSON इम्पोर्ट करें",
-        lblEmoji: "इमोजी पैक (दबाते ही लाइन में जुड़ जाएगा):",
-        scriptHeading: "स्क्रिप्ट लाइन्स",
-        copyAll: "पूरी स्क्रिप्ट कॉपी करें",
-        notice: "नोट: GitHub Pages स्टैटिक है, इसलिए आपकी लाइन्स इस ब्राउज़र में सेव रहती हैं। सबको दिखाने के लिए JSON एक्सपोर्ट करके Repo में अपडेट करें।",
-        empty: "अभी कोई लाइन नहीं है। Owner Mode से पहली लाइन जोड़ें।"
-      },
-      en: {
-        title: "Owner Script Studio",
-        sub: "Line-by-line character script editor + Multi-language + Emoji pack",
-        ownerHeading: "Add Character & Line",
-        lblChar: "Character Name",
-        lblAvatar: "Character Emoji",
-        lblLine: "Script Line (Paste or type here)",
-        add: "+ Add Line",
-        clear: "Clear",
-        exportJson: "Export JSON",
-        importJson: "Import JSON",
-        lblEmoji: "Emoji Pack (tap to insert into line):",
-        scriptHeading: "Script Lines",
-        copyAll: "Copy All Lines",
-        notice: "Note: GitHub Pages is static, so lines save in your browser. Export JSON to publish updates for everyone.",
-        empty: "No lines yet. Add your first line in Owner Mode."
-      },
-      ja: {
-        title: "オーナー・スクリプト・スタジオ",
-        sub: "キャラ別セリフ編集・多言語対応・絵文字パック",
-        ownerHeading: "キャラとセリフを追加",
-        lblChar: "キャラクター名",
-        lblAvatar: "キャラ絵文字",
-        lblLine: "セリフ（貼り付け・入力）",
-        add: "+ 行を追加",
-        clear: "クリア",
-        exportJson: "JSON書き出し",
-        importJson: "JSON読み込み",
-        lblEmoji: "絵文字パック（タップで挿入）:",
-        scriptHeading: "スクリプト一覧",
-        copyAll: "すべてコピー",
-        notice: "注意: GitHub Pagesは静的配信のため、ブラウザに保存されます。全員に公開するにはJSONを書き出してください。",
-        empty: "まだ行がありません。オーナーモードで追加してください。"
-      },
-      es: {
-        title: "Owner Script Studio",
-        sub: "Editor de guiones por personaje + Idiomas + Emojis",
-        ownerHeading: "Añadir personaje y línea",
-        lblChar: "Nombre del personaje",
-        lblAvatar: "Emoji del personaje",
-        lblLine: "Línea de guion (pegar o escribir)",
-        add: "+ Añadir línea",
-        clear: "Limpiar",
-        exportJson: "Exportar JSON",
-        importJson: "Importar JSON",
-        lblEmoji: "Pack de emojis (toca para insertar):",
-        scriptHeading: "Líneas del guion",
-        copyAll: "Copiar todo",
-        notice: "Nota: GitHub Pages es estático; tus líneas se guardan aquí. Exporta JSON para publicar cambios.",
-        empty: "Aún no hay líneas. Agrega una en Modo Dueño."
-      },
-      ar: {
-        title: "استوديو السكربت للمالك",
-        sub: "محرر سطور حسب الشخصية + لغات متعددة + إيموجي",
-        ownerHeading: "إضافة شخصية وسطر",
-        lblChar: "اسم الشخصية",
-        lblAvatar: "إيموجي الشخصية",
-        lblLine: "سطر السكربت (الصق أو اكتب)",
-        add: "+ إضافة سطر",
-        clear: "مسح",
-        exportJson: "تصدير JSON",
-        importJson: "استيراد JSON",
-        lblEmoji: "حزمة الإيموجي (اضغط للإدراج):",
-        scriptHeading: "أسطر السكربت",
-        copyAll: "نسخ الكل",
-        notice: "ملاحظة: GitHub Pages ثابت؛ يتم الحفظ في المتصفح. صدّر JSON لمشاركة التحديثات للجميع.",
-        empty: "لا توجد أسطر بعد. أضف سطراً من وضع المالك."
+    /* Snowfall */
+    const canvas = document.getElementById("snowCanvas");
+    const ctx = canvas.getContext("2d");
+    let snowEnabled = true;
+    let flakes = [];
+
+    function resizeSnow() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      flakes = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.6 + 1,
+        vy: Math.random() * 1.1 + 0.4,
+        vx: Math.random() * 0.5 - 0.25,
+        o: Math.random() * 0.55 + 0.3
+      }));
+    }
+    function loopSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (snowEnabled) {
+        flakes.forEach((f) => {
+          f.y += f.vy; f.x += f.vx;
+          if (f.y > canvas.height) { f.y = -4; f.x = Math.random() * canvas.width; }
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(224,242,254,${f.o})`;
+          ctx.fill();
+        });
       }
+      requestAnimationFrame(loopSnow);
+    }
+    window.addEventListener("resize", resizeSnow);
+    resizeSnow(); loopSnow();
+
+    /* I18N */
+    const I18N = {
+      hi: { title: "Owner Script Studio ❄️", sub: "Categories + ऊपर Jump Bar + लाइन-बाय-लाइन Scripts", addCat: "+ Category जोड़ें", addLine: "+ लाइन जोड़ें", copy: "Copy", delCat: "Category हटाएं" },
+      en: { title: "Owner Script Studio ❄️", sub: "Categories + Instant Jump Bar + Line-by-line Scripts", addCat: "+ Add Category", addLine: "+ Add Line", copy: "Copy", delCat: "Delete Category" },
+      ja: { title: "オーナー・スクリプト・スタジオ ❄️", sub: "カテゴリー別・ジャンプバー・セリフ管理", addCat: "+ 追加", addLine: "+ 行を追加", copy: "コピー", delCat: "削除" },
+      es: { title: "Owner Script Studio ❄️", sub: "Categorías + Barra de salto + Guiones", addCat: "+ Categoría", addLine: "+ Línea", copy: "Copiar", delCat: "Eliminar" },
+      ar: { title: "استوديو السكربت للمالك ❄️", sub: "فئات + شريط انتقال سريع + أسطر السكربت", addCat: "+ إضافة فئة", addLine: "+ إضافة سطر", copy: "نسخ", delCat: "حذف الفئة" }
     };
 
     const EMOJIS = [
-      "🔥","⚡","💀","👑","🎭","🎬","🎙️","📜","✨","🚀","💥","🛡️","⚔️","🗡️","🐉","🐺",
-      "🏴‍☠️","🧠","💎","🎯","🕹️","👾","🤖","🌙","☀️","❄️","🌊","🌪️","🔊","📌","✅","❌",
-      "😂","🤣","😎","🤩","😡","😭","😱","🫡","🤝","👏","🙏","💪","❤️","💜","💙","🖤"
+      "❄️","🔥","⚡","🍎","⚔️","👑","🎭","🎬","📜","✨","🚀","💥","🛡️","🐉","🐺","🏴‍☠️",
+      "🧠","💎","🎯","🕹️","👾","🤖","🌙","🌊","🔊","📌","✅","😂","😎","🤩","🫡","❤️"
     ];
 
-    const STORAGE_KEY = "owner_script_studio_v1";
+    const STORAGE_KEY = "owner_script_cats_v1";
+    const slug = (s) => "cat-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Math.random().toString(36).slice(2, 6);
+
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
       lang: "hi",
       ownerMode: true,
-      lines: [
-        { id: crypto.randomUUID(), avatar: "🏴‍☠️", character: "Luffy", text: "चलो शुरू करते हैं! 🔥" },
-        { id: crypto.randomUUID(), avatar: "🎬", character: "Narrator", text: "यहाँ अपनी अगली लाइन पेस्ट करें..." }
+      categories: [
+        {
+          id: "cat-blox-fruits",
+          name: "Blox Fruits",
+          icon: "🍎",
+          desc: "Auto farm & showcase lines",
+          lines: [
+            { avatar: "🏴‍☠️", character: "Luffy", text: "Blox Fruits script ready! 🔥" }
+          ]
+        },
+        {
+          id: "cat-rivals",
+          name: "Rivals",
+          icon: "⚔️",
+          desc: "Match notes & loader",
+          lines: []
+        }
       ]
     };
 
     const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 
-    function save() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
+    function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
-    function applyLang() {
+    function applyUI() {
       const t = I18N[state.lang] || I18N.hi;
       document.documentElement.lang = state.lang;
       document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
       $("uiTitle").textContent = t.title;
       $("uiSub").textContent = t.sub;
-      $("uiOwnerHeading").textContent = t.ownerHeading;
-      $("lblChar").textContent = t.lblChar;
-      $("lblAvatar").textContent = t.lblAvatar;
-      $("lblLine").textContent = t.lblLine;
-      $("addLineBtn").textContent = t.add;
-      $("clearBtn").textContent = t.clear;
-      $("exportBtn").textContent = t.exportJson;
-      $("importBtn").textContent = t.importJson;
-      $("lblEmoji").textContent = t.lblEmoji;
-      $("uiScriptHeading").textContent = t.scriptHeading;
-      $("copyAllBtn").textContent = t.copyAll;
-      $("uiNotice").textContent = t.notice;
+      $("addCatBtn").textContent = t.addCat;
+      $("addLineBtn").textContent = t.addLine;
       $("langSelect").value = state.lang;
       $("ownerPanel").classList.toggle("hidden", !state.ownerMode);
       $("toggleOwnerBtn").textContent = `Owner Mode: ${state.ownerMode ? "ON" : "OFF"}`;
+      $("toggleSnowBtn").textContent = `❄️ Snow: ${snowEnabled ? "ON" : "OFF"}`;
+    }
+
+    function renderAll() {
+      const t = I18N[state.lang] || I18N.hi;
+      const bar = $("catJumpBar");
+      const select = $("targetCatSelect");
+      const container = $("sectionsContainer");
+
+      const prevSelected = select.value;
+      bar.innerHTML = "";
+      select.innerHTML = "";
+      container.innerHTML = "";
+
+      state.categories.forEach((cat, cIdx) => {
+        /* Top Pill */
+        const pill = document.createElement("a");
+        pill.className = "cat-pill";
+        pill.href = `#${cat.id}`;
+        pill.textContent = `${cat.icon || "📁"} ${cat.name} (${cat.lines.length})`;
+        pill.onclick = () => {
+          document.querySelectorAll(".cat-pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+        };
+        bar.appendChild(pill);
+
+        /* Dropdown option */
+        const opt = document.createElement("option");
+        opt.value = cat.id;
+        opt.textContent = `${cat.icon || "📁"} ${cat.name}`;
+        select.appendChild(opt);
+
+        /* Section */
+        const sec = document.createElement("section");
+        sec.id = cat.id;
+        sec.className = "glass card cat-section";
+        sec.innerHTML = `
+          <div class="cat-head">
+            <div>
+              <div class="cat-title">${esc(cat.icon || "📁")} ${esc(cat.name)}</div>
+              ${cat.desc ? `<div class="sub">${esc(cat.desc)}</div>` : ""}
+            </div>
+            <div class="row">
+              <button data-copycat="${cIdx}">Copy Category</button>
+              ${state.ownerMode ? `<button class="danger" data-delcat="${cIdx}">${t.delCat}</button>` : ""}
+            </div>
+          </div>
+          <div class="lines">
+            ${cat.lines.length ? cat.lines.map((ln, lIdx) => `
+              <div class="line">
+                <div class="line-top">
+                  <div class="char">${esc(ln.avatar || "🎭")} ${esc(ln.character || "Character")} <span class="sub">#${lIdx + 1}</span></div>
+                  <div class="line-actions">
+                    <button data-copyline="${cIdx}:${lIdx}">${t.copy}</button>
+                    ${state.ownerMode ? `<button data-delline="${cIdx}:${lIdx}">✕</button>` : ""}
+                  </div>
+                </div>
+                <div class="line-text">${esc(ln.text)}</div>
+              </div>
+            `).join("") : `<p class="sub">इस कैटेगरी में अभी कोई लाइन नहीं है।</p>`}
+          </div>
+        `;
+        container.appendChild(sec);
+      });
+
+      if (prevSelected && [...select.options].some((o) => o.value === prevSelected)) {
+        select.value = prevSelected;
+      }
+
+      container.querySelectorAll("[data-copycat]").forEach((b) => {
+        b.onclick = async () => {
+          const cat = state.categories[Number(b.dataset.copycat)];
+          const txt = cat.lines.map((l, i) => `${i + 1}. ${l.character}: ${l.text}`).join("\n");
+          await navigator.clipboard.writeText(txt || cat.name);
+          b.textContent = "Copied!";
+          setTimeout(() => (b.textContent = "Copy Category"), 1100);
+        };
+      });
+
+      container.querySelectorAll("[data-delcat]").forEach((b) => {
+        b.onclick = () => {
+          state.categories.splice(Number(b.dataset.delcat), 1);
+          save(); renderAll();
+        };
+      });
+
+      container.querySelectorAll("[data-copyline]").forEach((b) => {
+        b.onclick = async () => {
+          const [ci, li] = b.dataset.copyline.split(":").map(Number);
+          const ln = state.categories[ci].lines[li];
+          await navigator.clipboard.writeText(`${ln.character}: ${ln.text}`);
+          b.textContent = "Copied";
+          setTimeout(() => (b.textContent = t.copy), 900);
+        };
+      });
+
+      container.querySelectorAll("[data-delline]").forEach((b) => {
+        b.onclick = () => {
+          const [ci, li] = b.dataset.delline.split(":").map(Number);
+          state.categories[ci].lines.splice(li, 1);
+          save(); renderAll();
+        };
+      });
     }
 
     function buildEmojis() {
       const bar = $("emojiBar");
-      bar.innerHTML = "";
       EMOJIS.forEach((emo) => {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -354,136 +485,67 @@
         btn.textContent = emo;
         btn.onclick = () => {
           const el = $("lineInput");
-          const start = el.selectionStart ?? el.value.length;
-          const end = el.selectionEnd ?? el.value.length;
-          el.value = el.value.slice(0, start) + emo + el.value.slice(end);
+          const s = el.selectionStart ?? el.value.length;
+          el.value = el.value.slice(0, s) + emo + el.value.slice(s);
           el.focus();
-          el.setSelectionRange(start + emo.length, start + emo.length);
         };
         bar.appendChild(btn);
       });
     }
 
-    function renderLines() {
-      const t = I18N[state.lang] || I18N.hi;
-      const list = $("linesList");
-      if (!state.lines.length) {
-        list.innerHTML = `<p class="sub">${t.empty}</p>`;
-        return;
-      }
-      list.innerHTML = "";
-      state.lines.forEach((item, i) => {
-        const div = document.createElement("div");
-        div.className = "line";
-        div.innerHTML = `
-          <div class="line-top">
-            <div class="char">${item.avatar || "🎭"} ${escapeHtml(item.character || "Character")} <span class="sub">#${i + 1}</span></div>
-            <div class="line-actions">
-              <button data-copy="${i}">Copy</button>
-              ${state.ownerMode ? `
-                <button data-up="${i}">↑</button>
-                <button data-down="${i}">↓</button>
-                <button data-del="${i}">✕</button>
-              ` : ""}
-            </div>
-          </div>
-          <div class="line-text">${escapeHtml(item.text)}</div>
-        `;
-        list.appendChild(div);
+    $("addCatBtn").onclick = () => {
+      const name = $("newCatName").value.trim();
+      if (!name) return;
+      const newId = slug(name);
+      state.categories.push({
+        id: newId,
+        name,
+        icon: $("newCatIcon").value.trim() || "📁",
+        desc: $("newCatDesc").value.trim(),
+        lines: []
       });
-
-      list.querySelectorAll("[data-copy]").forEach((b) => {
-        b.onclick = async () => {
-          const item = state.lines[Number(b.dataset.copy)];
-          await navigator.clipboard.writeText(`${item.character}: ${item.text}`);
-          b.textContent = "Copied";
-          setTimeout(() => (b.textContent = "Copy"), 1000);
-        };
-      });
-
-      list.querySelectorAll("[data-up]").forEach((b) => {
-        b.onclick = () => {
-          const i = Number(b.dataset.up);
-          if (i > 0) {
-            [state.lines[i - 1], state.lines[i]] = [state.lines[i], state.lines[i - 1]];
-            save(); renderLines();
-          }
-        };
-      });
-
-      list.querySelectorAll("[data-down]").forEach((b) => {
-        b.onclick = () => {
-          const i = Number(b.dataset.down);
-          if (i < state.lines.length - 1) {
-            [state.lines[i + 1], state.lines[i]] = [state.lines[i], state.lines[i + 1]];
-            save(); renderLines();
-          }
-        };
-      });
-
-      list.querySelectorAll("[data-del]").forEach((b) => {
-        b.onclick = () => {
-          state.lines.splice(Number(b.dataset.del), 1);
-          save(); renderLines();
-        };
-      });
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    $("langSelect").onchange = (e) => { state.lang = e.target.value; save(); applyLang(); renderLines(); };
-    $("toggleOwnerBtn").onclick = () => { state.ownerMode = !state.ownerMode; save(); applyLang(); renderLines(); };
+      $("newCatName").value = "";
+      $("newCatDesc").value = "";
+      save(); renderAll();
+      $("targetCatSelect").value = newId;
+    };
 
     $("addLineBtn").onclick = () => {
       const text = $("lineInput").value.trim();
-      if (!text) return;
-      state.lines.push({
-        id: crypto.randomUUID(),
+      const catId = $("targetCatSelect").value;
+      const cat = state.categories.find((c) => c.id === catId);
+      if (!cat || !text) return;
+      cat.lines.push({
         character: $("charInput").value.trim() || "Character",
         avatar: $("avatarInput").value.trim() || "🎭",
         text
       });
       $("lineInput").value = "";
-      save();
-      renderLines();
+      save(); renderAll();
     };
 
-    $("clearBtn").onclick = () => { $("lineInput").value = ""; };
-
-    $("copyAllBtn").onclick = async () => {
-      const all = state.lines.map((x, i) => `${i + 1}. ${x.avatar} ${x.character}: ${x.text}`).join("\n");
-      await navigator.clipboard.writeText(all);
-      $("copyAllBtn").textContent = "Copied!";
-      setTimeout(() => applyLang(), 1200);
-    };
+    $("langSelect").onchange = (e) => { state.lang = e.target.value; save(); applyUI(); renderAll(); };
+    $("toggleOwnerBtn").onclick = () => { state.ownerMode = !state.ownerMode; save(); applyUI(); renderAll(); };
+    $("toggleSnowBtn").onclick = () => { snowEnabled = !snowEnabled; applyUI(); };
 
     $("exportBtn").onclick = () => {
-      const blob = new Blob([JSON.stringify(state.lines, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(state.categories, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "script-lines.json";
+      a.download = "categories-scripts.json";
       a.click();
     };
-
     $("importBtn").onclick = () => $("importFile").click();
     $("importFile").onchange = async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const parsed = JSON.parse(await file.text());
-      if (Array.isArray(parsed)) {
-        state.lines = parsed;
-        save();
-        renderLines();
-      }
+      const data = JSON.parse(await file.text());
+      if (Array.isArray(data)) { state.categories = data; save(); renderAll(); }
     };
 
     buildEmojis();
-    applyLang();
-    renderLines();
+    applyUI();
+    renderAll();
   </script>
 </body>
 </html>
