@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Owner Script Studio — Global Edition</title>
+  <title>Welcome to Delta Bypass Hub</title>
   <style>
     :root {
-      --bg: #070b14;
-      --glass: rgba(17, 25, 42, 0.66);
-      --glass-strong: rgba(20, 30, 50, 0.84);
+      --bg: #060a13;
+      --glass: rgba(15, 23, 40, 0.72);
+      --glass-strong: rgba(19, 29, 50, 0.88);
       --border: rgba(148, 163, 184, 0.22);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -16,6 +16,7 @@
       --accent-2: #38bdf8;
       --ok: #22c55e;
       --danger: #ef4444;
+      --discord: #5865F2;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,12 +25,12 @@
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background:
-        radial-gradient(900px 500px at 15% -10%, rgba(124, 92, 255, 0.25), transparent 60%),
-        radial-gradient(800px 480px at 90% 0%, rgba(56, 189, 248, 0.22), transparent 60%),
-        linear-gradient(180deg, #0b1222 0%, var(--bg) 100%);
+        radial-gradient(950px 520px at 15% -10%, rgba(124, 92, 255, 0.26), transparent 60%),
+        radial-gradient(820px 500px at 90% 0%, rgba(56, 189, 248, 0.22), transparent 60%),
+        linear-gradient(180deg, #0b1324 0%, var(--bg) 100%);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px 14px 64px;
+      padding: 16px 14px 92px;
       overflow-x: hidden;
     }
 
@@ -62,27 +63,40 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
       animation: fadeUp 0.45s ease both;
     }
 
-    header {
-      padding: 16px 18px;
+    header.hero {
+      padding: 22px 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       align-items: center;
       justify-content: space-between;
     }
 
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-2);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 8px;
+    }
+
     h1 {
-      font-size: 1.4rem;
+      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
       background: linear-gradient(90deg, #ffffff, var(--accent-2), #c4b5fd);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .sub { color: var(--muted); font-size: 0.84rem; margin-top: 2px; }
+    .sub { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .cat-bar {
@@ -100,7 +114,7 @@
       flex: 0 0 auto;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.9);
       border: 1px solid var(--border);
       color: #e2e8f0;
       font-weight: 600;
@@ -128,7 +142,7 @@
     }
 
     select, input, textarea {
-      background: rgba(10, 16, 29, 0.78);
+      background: rgba(9, 15, 28, 0.82);
       padding: 10px 12px;
       outline: none;
     }
@@ -139,12 +153,13 @@
     }
 
     button, a.btn-link {
-      background: rgba(25, 36, 58, 0.88);
-      padding: 9px 13px;
+      background: rgba(25, 36, 58, 0.9);
+      padding: 9px 14px;
       cursor: pointer;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
     }
 
@@ -152,14 +167,12 @@
     button.primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); border: none; color: #06101f; }
     button.ok { background: linear-gradient(90deg, #22c55e, #10b981); border: none; color: #052e16; }
     button.danger { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.5); color: #fecaca; }
-    a.discord-btn { background: linear-gradient(90deg, #5865F2, #4752C4); border: none; color: #fff; }
+    a.discord-btn { background: linear-gradient(90deg, var(--discord), #4752C4); border: none; color: #fff; }
 
     .card { padding: 18px; display: grid; gap: 12px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: 1.4fr 1fr 0.7fr auto; gap: 10px; }
-    @media (max-width: 760px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 760px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
     label { font-size: 0.8rem; color: var(--muted); display: grid; gap: 6px; }
 
@@ -190,7 +203,7 @@
     .char { font-weight: 700; color: #e2e8f0; }
     .line-text { white-space: pre-wrap; line-height: 1.55; }
     .line-actions { display: flex; gap: 6px; }
-    .line-actions button { padding: 5px 9px; font-size: 0.78rem; }
+    .line-actions button { padding: 5px 10px; font-size: 0.78rem; }
 
     footer.glass {
       padding: 16px 18px;
@@ -201,6 +214,34 @@
       justify-content: space-between;
     }
 
+    /* Corner Feedback Button & Drawer */
+    .corner-feedback {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 40;
+      display: grid;
+      justify-items: end;
+      gap: 10px;
+    }
+
+    .feedback-fab {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #06101f;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 800;
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.32);
+    }
+
+    .feedback-box {
+      width: min(340px, calc(100vw - 32px));
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -208,12 +249,16 @@
   <canvas id="snowCanvas"></canvas>
 
   <div class="wrap">
-    <header class="glass">
+    <header class="glass hero">
       <div>
-        <h1 id="uiTitle">Owner Script Studio</h1>
-        <p class="sub" id="uiSub">Global Categories + Instant Jump Bar + Line-by-line Scripts</p>
+        <span class="badge">DELTA BYPASS HUB</span>
+        <h1 id="uiWelcome">Welcome to Delta Bypass Hub</h1>
+        <p class="sub" id="uiSub">Select a script category below to jump smoothly or join our Discord server.</p>
       </div>
       <div class="row">
+        <a class="btn-link discord-btn" href="https://discord.gg/XTYteZsD56" target="_blank" rel="noopener noreferrer">
+          Join Discord
+        </a>
         <button id="toggleSnowBtn">Snow: ON</button>
         <select id="langSelect" aria-label="Language">
           <option value="en">English (US)</option>
@@ -227,44 +272,44 @@
           <option value="ar">العربية</option>
           <option value="ru">Русский</option>
         </select>
-        <button id="toggleOwnerBtn" class="primary">Owner Mode: ON</button>
+        <button id="toggleOwnerBtn" class="primary">Owner Mode: OFF</button>
       </div>
     </header>
 
-    <nav id="catJumpBar" class="glass cat-bar" aria-label="Categories"></nav>
+    <nav id="catJumpBar" class="glass cat-bar" aria-label="Script Categories"></nav>
 
-    <section id="ownerPanel" class="glass card">
-      <h2 id="uiCreateCat">1. Create Category</h2>
+    <section id="ownerPanel" class="glass card hidden">
+      <h2>1. Create Script Category</h2>
       <div class="grid-3">
-        <input id="newCatName" placeholder="e.g. Blox Fruits / Rivals / 99 Nights" />
-        <input id="newCatIcon" value="CAT" maxlength="8" placeholder="Tag" />
+        <input id="newCatName" placeholder="e.g. Blox Fruits / Rivals / Delta Bypass" />
+        <input id="newCatIcon" value="HUB" maxlength="8" placeholder="Tag" />
         <input id="newCatDesc" placeholder="Short note (optional)" />
         <button id="addCatBtn" class="primary">+ Add Category</button>
       </div>
 
       <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
 
-      <h2 id="uiAddLine">2. Add Character & Line</h2>
+      <h2>2. Add Character & Script Line</h2>
       <div class="grid-2">
         <label>
-          <span id="lblSelectCat">Select Category</span>
+          <span>Select Category</span>
           <select id="targetCatSelect"></select>
         </label>
         <div class="grid-2">
           <label>
-            <span id="lblChar">Character Name</span>
-            <input id="charInput" placeholder="e.g. Luffy / Scripter" />
+            <span>Character / Author Name</span>
+            <input id="charInput" placeholder="e.g. Luffy / Delta Team" />
           </label>
           <label>
-            <span id="lblAvatar">Character Tag</span>
+            <span>Tag</span>
             <input id="avatarInput" value="ID" maxlength="8" />
           </label>
         </div>
       </div>
 
       <label>
-        <span id="lblLine">Script Line (Paste or type)</span>
-        <textarea id="lineInput" rows="3" placeholder="Paste script line or dialogue..."></textarea>
+        <span>Script Line (Paste or type)</span>
+        <textarea id="lineInput" rows="3" placeholder="Paste script or note..."></textarea>
       </label>
 
       <div class="row">
@@ -279,21 +324,46 @@
 
     <footer class="glass">
       <div>
-        <div id="uiFooterText" style="font-weight:600;">Join our official Discord server</div>
-        <div class="sub" id="discordDisplay">https://discord.gg/YOUR-SERVER-INVITE</div>
+        <div id="uiFooterTitle" style="font-weight:700;">Official Delta Bypass Hub Server</div>
+        <div class="sub">https://discord.gg/XTYteZsD56</div>
       </div>
       <div class="row">
-        <a id="discordLinkBtn" class="btn-link discord-btn" href="https://discord.gg/YOUR-SERVER-INVITE" target="_blank" rel="noopener noreferrer">
-          Discord Server
+        <a class="btn-link discord-btn" href="https://discord.gg/XTYteZsD56" target="_blank" rel="noopener noreferrer">
+          Open Discord Server
         </a>
-        <button id="copyDiscordBtn">Copy Link</button>
+        <button id="copyDiscordBtn">Copy Invite</button>
       </div>
     </footer>
   </div>
 
-  <script>
-    const DISCORD_URL = "https://discord.gg/YOUR-SERVER-INVITE";
+  <!-- Corner Feedback -->
+  <div class="corner-feedback">
+    <div id="feedbackBox" class="glass feedback-box hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Feedback</strong>
+        <button id="closeFeedbackBtn" style="padding:4px 9px;font-size:0.78rem;">X</button>
+      </div>
+      <select id="fbRating">
+        <option value="5/5">Rating: 5/5</option>
+        <option value="4/5">Rating: 4/5</option>
+        <option value="3/5">Rating: 3/5</option>
+        <option value="2/5">Rating: 2/5</option>
+        <option value="1/5">Rating: 1/5</option>
+      </select>
+      <input id="fbUser" placeholder="Your name / Discord tag (optional)" />
+      <textarea id="fbText" rows="3" placeholder="Write your feedback or bug report..."></textarea>
+      <div class="row">
+        <button id="sendFeedbackBtn" class="ok" style="flex:1;">Save & Copy</button>
+      </div>
+      <div id="fbStatus" class="sub"></div>
+    </div>
+    <button id="openFeedbackBtn" class="feedback-fab">Feedback</button>
+  </div>
 
+  <script>
+    const DISCORD_URL = "https://discord.gg/XTYteZsD56";
+
+    /* Snowfall */
     const canvas = document.getElementById("snowCanvas");
     const ctx = canvas.getContext("2d");
     let snowEnabled = true;
@@ -305,8 +375,8 @@
       flakes = Array.from({ length: 90 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 2.6 + 1,
-        vy: Math.random() * 1.1 + 0.4,
+        r: Math.random() * 2.5 + 1,
+        vy: Math.random() * 1.05 + 0.4,
         vx: Math.random() * 0.5 - 0.25,
         o: Math.random() * 0.55 + 0.3
       }));
@@ -329,27 +399,34 @@
     resizeSnow(); loopSnow();
 
     const I18N = {
-      en: { title: "Owner Script Studio", sub: "Global Categories + Instant Jump Bar + Line-by-line Scripts", addCat: "+ Add Category", addLine: "+ Add Line", copy: "Copy", delCat: "Delete Category", empty: "No lines in this category yet.", footer: "Join our official Discord server" },
-      es: { title: "Owner Script Studio", sub: "Categorías globales + Barra de salto + Guiones", addCat: "+ Categoría", addLine: "+ Línea", copy: "Copiar", delCat: "Eliminar", empty: "Aún no hay líneas en esta categoría.", footer: "Únete a nuestro servidor oficial de Discord" },
-      fr: { title: "Owner Script Studio", sub: "Catégories globales + Barre rapide + Scripts", addCat: "+ Catégorie", addLine: "+ Ligne", copy: "Copier", delCat: "Supprimer", empty: "Aucune ligne dans cette catégorie.", footer: "Rejoignez notre serveur Discord officiel" },
-      de: { title: "Owner Script Studio", sub: "Globale Kategorien + Schnellleiste + Skripte", addCat: "+ Kategorie", addLine: "+ Zeile", copy: "Kopieren", delCat: "Löschen", empty: "Noch keine Zeilen in dieser Kategorie.", footer: "Tritt unserem offiziellen Discord-Server bei" },
-      pt: { title: "Owner Script Studio", sub: "Categorias globais + Barra rápida + Scripts", addCat: "+ Categoria", addLine: "+ Linha", copy: "Copiar", delCat: "Excluir", empty: "Ainda não há linhas nesta categoria.", footer: "Entre no nosso servidor oficial do Discord" },
-      it: { title: "Owner Script Studio", sub: "Categorie globali + Barra rapida + Script", addCat: "+ Categoria", addLine: "+ Riga", copy: "Copia", delCat: "Elimina", empty: "Nessuna riga in questa categoria.", footer: "Unisciti al nostro server Discord ufficiale" },
-      ja: { title: "Owner Script Studio", sub: "グローバルカテゴリ・ジャンプバー・行別スクリプト", addCat: "+ 追加", addLine: "+ 行を追加", copy: "コピー", delCat: "削除", empty: "このカテゴリにはまだ行がありません。", footer: "公式Discordサーバーに参加" },
-      ko: { title: "Owner Script Studio", sub: "글로벌 카테고리 · 점프 바 · 줄별 스크립트", addCat: "+ 카테고리", addLine: "+ 줄 추가", copy: "복사", delCat: "삭제", empty: "이 카테고리에 아직 줄이 없습니다.", footer: "공식 Discord 서버 참여" },
-      ar: { title: "Owner Script Studio", sub: "فئات عالمية + شريط انتقال سريع + سطور السكربت", addCat: "+ إضافة فئة", addLine: "+ إضافة سطر", copy: "نسخ", delCat: "حذف", empty: "لا توجد أسطر في هذه الفئة بعد.", footer: "انضم إلى خادم Discord الرسمي" },
-      ru: { title: "Owner Script Studio", sub: "Категории + Быстрый переход + Строки скриптов", addCat: "+ Категория", addLine: "+ Строка", copy: "Копировать", delCat: "Удалить", empty: "В этой категории пока нет строк.", footer: "Присоединяйтесь к нашему Discord-серверу" }
+      en: { welcome: "Welcome to Delta Bypass Hub", sub: "Select a script category below to jump smoothly or join our Discord server.", copy: "Copy", delCat: "Delete", empty: "No scripts added in this category yet.", footer: "Official Delta Bypass Hub Server" },
+      es: { welcome: "Bienvenido a Delta Bypass Hub", sub: "Elige una categoría para bajar o únete a nuestro Discord.", copy: "Copiar", delCat: "Eliminar", empty: "Aún no hay scripts en esta categoría.", footer: "Servidor oficial de Delta Bypass Hub" },
+      fr: { welcome: "Bienvenue sur Delta Bypass Hub", sub: "Choisissez une catégorie pour défiler ou rejoignez Discord.", copy: "Copier", delCat: "Supprimer", empty: "Aucun script dans cette catégorie.", footer: "Serveur officiel Delta Bypass Hub" },
+      de: { welcome: "Willkommen bei Delta Bypass Hub", sub: "Wähle eine Kategorie für schnelles Scrollen oder tritt Discord bei.", copy: "Kopieren", delCat: "Löschen", empty: "Noch keine Skripte in dieser Kategorie.", footer: "Offizieller Delta Bypass Hub Server" },
+      pt: { welcome: "Bem-vindo ao Delta Bypass Hub", sub: "Escolha uma categoria para rolar ou entre no Discord.", copy: "Copiar", delCat: "Excluir", empty: "Nenhum script nesta categoria ainda.", footer: "Servidor oficial Delta Bypass Hub" },
+      it: { welcome: "Benvenuti su Delta Bypass Hub", sub: "Seleziona una categoria per scorrere o unisciti a Discord.", copy: "Copia", delCat: "Elimina", empty: "Nessuno script in questa categoria.", footer: "Server ufficiale Delta Bypass Hub" },
+      ja: { welcome: "Delta Bypass Hub へようこそ", sub: "カテゴリを選択して移動するか、Discordに参加してください。", copy: "コピー", delCat: "削除", empty: "このカテゴリにはまだスクリプトがありません。", footer: "公式 Delta Bypass Hub サーバー" },
+      ko: { welcome: "Delta Bypass Hub에 오신 것을 환영합니다", sub: "카테고리를 눌러 이동하거나 Discord에 참여하세요.", copy: "복사", delCat: "삭제", empty: "이 카테고리에 아직 스크립트가 없습니다.", footer: "공식 Delta Bypass Hub 서버" },
+      ar: { welcome: "مرحبًا بك في Delta Bypass Hub", sub: "اختر فئة للانتقال السريع أو انضم إلى Discord.", copy: "نسخ", delCat: "حذف", empty: "لا توجد سكربتات في هذه الفئة بعد.", footer: "خادم Delta Bypass Hub الرسمي" },
+      ru: { welcome: "Добро пожаловать в Delta Bypass Hub", sub: "Выберите категорию для перехода или зайдите в Discord.", copy: "Копировать", delCat: "Удалить", empty: "В этой категории пока нет скриптов.", footer: "Официальный сервер Delta Bypass Hub" }
     };
 
-    const STORAGE_KEY = "owner_script_global_v1";
-    const slug = (s) => "cat-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Math.random().toString(36).slice(2, 6);
+    const STORAGE_KEY = "delta_bypass_hub_v1";
+    const slug = (s) => "sec-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Math.random().toString(36).slice(2, 6);
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
       lang: "en",
-      ownerMode: true,
+      ownerMode: false,
       categories: [
-        { id: "cat-blox-fruits", name: "Blox Fruits", icon: "BF", desc: "Auto farm & showcase lines", lines: [] },
-        { id: "cat-rivals", name: "Rivals", icon: "RV", desc: "Match notes & loader", lines: [] }
+        {
+          id: "sec-delta-scripts",
+          name: "Delta Scripts",
+          icon: "DBH",
+          desc: "Click to jump and copy added scripts",
+          lines: [
+            { avatar: "HUB", character: "Delta Team", text: "Add your scripts in Owner Mode and export JSON to publish for everyone." }
+          ]
+        }
       ]
     };
 
@@ -362,13 +439,9 @@
       const t = I18N[state.lang] || I18N.en;
       document.documentElement.lang = state.lang;
       document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
-      $("uiTitle").textContent = t.title;
+      $("uiWelcome").textContent = t.welcome;
       $("uiSub").textContent = t.sub;
-      $("addCatBtn").textContent = t.addCat;
-      $("addLineBtn").textContent = t.addLine;
-      $("uiFooterText").textContent = t.footer;
-      $("discordDisplay").textContent = DISCORD_URL;
-      $("discordLinkBtn").href = DISCORD_URL;
+      $("uiFooterTitle").textContent = t.footer;
       $("langSelect").value = state.lang;
       $("ownerPanel").classList.toggle("hidden", !state.ownerMode);
       $("toggleOwnerBtn").textContent = `Owner Mode: ${state.ownerMode ? "ON" : "OFF"}`;
@@ -381,7 +454,7 @@
       const select = $("targetCatSelect");
       const container = $("sectionsContainer");
 
-      const prevSelected = select.value;
+      const prevSel = select.value;
       bar.innerHTML = "";
       select.innerHTML = "";
       container.innerHTML = "";
@@ -390,16 +463,19 @@
         const pill = document.createElement("a");
         pill.className = "cat-pill";
         pill.href = `#${cat.id}`;
-        pill.textContent = `${cat.icon || "CAT"} · ${cat.name} (${cat.lines.length})`;
-        pill.onclick = () => {
+        pill.textContent = `${cat.icon || "HUB"} · ${cat.name} (${cat.lines.length})`;
+        pill.onclick = (e) => {
+          e.preventDefault();
           document.querySelectorAll(".cat-pill").forEach((p) => p.classList.remove("active"));
           pill.classList.add("active");
+          const target = document.getElementById(cat.id);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
         };
         bar.appendChild(pill);
 
         const opt = document.createElement("option");
         opt.value = cat.id;
-        opt.textContent = `${cat.icon || "CAT"} · ${cat.name}`;
+        opt.textContent = `${cat.icon || "HUB"} · ${cat.name}`;
         select.appendChild(opt);
 
         const sec = document.createElement("section");
@@ -408,11 +484,11 @@
         sec.innerHTML = `
           <div class="cat-head">
             <div>
-              <div class="cat-title">${esc(cat.icon || "CAT")} · ${esc(cat.name)}</div>
+              <div class="cat-title">${esc(cat.icon || "HUB")} · ${esc(cat.name)}</div>
               ${cat.desc ? `<div class="sub">${esc(cat.desc)}</div>` : ""}
             </div>
             <div class="row">
-              <button data-copycat="${cIdx}">Copy Category</button>
+              <button data-copycat="${cIdx}">Copy All</button>
               ${state.ownerMode ? `<button class="danger" data-delcat="${cIdx}">${t.delCat}</button>` : ""}
             </div>
           </div>
@@ -420,7 +496,7 @@
             ${cat.lines.length ? cat.lines.map((ln, lIdx) => `
               <div class="line">
                 <div class="line-top">
-                  <div class="char">${esc(ln.avatar || "ID")} · ${esc(ln.character || "Character")} <span class="sub">#${lIdx + 1}</span></div>
+                  <div class="char">${esc(ln.avatar || "ID")} · ${esc(ln.character || "Author")} <span class="sub">#${lIdx + 1}</span></div>
                   <div class="line-actions">
                     <button data-copyline="${cIdx}:${lIdx}">${t.copy}</button>
                     ${state.ownerMode ? `<button data-delline="${cIdx}:${lIdx}">X</button>` : ""}
@@ -434,8 +510,8 @@
         container.appendChild(sec);
       });
 
-      if (prevSelected && [...select.options].some((o) => o.value === prevSelected)) {
-        select.value = prevSelected;
+      if (prevSel && [...select.options].some((o) => o.value === prevSel)) {
+        select.value = prevSel;
       }
 
       container.querySelectorAll("[data-copycat]").forEach((b) => {
@@ -444,7 +520,7 @@
           const txt = cat.lines.map((l, i) => `${i + 1}. ${l.character}: ${l.text}`).join("\n");
           await navigator.clipboard.writeText(txt || cat.name);
           b.textContent = "Copied!";
-          setTimeout(() => (b.textContent = "Copy Category"), 1100);
+          setTimeout(() => (b.textContent = "Copy All"), 1100);
         };
       });
 
@@ -452,64 +528,4 @@
         b.onclick = () => {
           state.categories.splice(Number(b.dataset.delcat), 1);
           save(); renderAll();
-        };
-      });
-
-      container.querySelectorAll("[data-copyline]").forEach((b) => {
-        b.onclick = async () => {
-          const [ci, li] = b.dataset.copyline.split(":").map(Number);
-          const ln = state.categories[ci].lines[li];
-          await navigator.clipboard.writeText(`${ln.character}: ${ln.text}`);
-          b.textContent = "Copied";
-          setTimeout(() => (b.textContent = t.copy), 900);
-        };
-      });
-
-      container.querySelectorAll("[data-delline]").forEach((b) => {
-        b.onclick = () => {
-          const [ci, li] = b.dataset.delline.split(":").map(Number);
-          state.categories[ci].lines.splice(li, 1);
-          save(); renderAll();
-        };
-      });
-    }
-
-    $("addCatBtn").onclick = () => {
-      const name = $("newCatName").value.trim();
-      if (!name) return;
-      const newId = slug(name);
-      state.categories.push({
-        id: newId,
-        name,
-        icon: $("newCatIcon").value.trim() || "CAT",
-        desc: $("newCatDesc").value.trim(),
-        lines: []
-      });
-      $("newCatName").value = "";
-      $("newCatDesc").value = "";
-      save(); renderAll();
-      $("targetCatSelect").value = newId;
-    };
-
-    $("addLineBtn").onclick = () => {
-      const text = $("lineInput").value.trim();
-      const catId = $("targetCatSelect").value;
-      const cat = state.categories.find((c) => c.id === catId);
-      if (!cat || !text) return;
-      cat.lines.push({
-        character: $("charInput").value.trim() || "Character",
-        avatar: $("avatarInput").value.trim() || "ID",
-        text
-      });
-      $("lineInput").value = "";
-      save(); renderAll();
-    };
-
-    $("copyDiscordBtn").onclick = async () => {
-      await navigator.clipboard.writeText(DISCORD_URL);
-      $("copyDiscordBtn").textContent = "Copied!";
-      setTimeout(() => ($("copyDiscordBtn").textContent = "Copy Link"), 1100);
-    };
-
-    $("langSelect").onchange = (e) => { state.lang = e.target.value; save(); applyUI(); renderAll(); };
-    $("toggleOwnerBtn").onclick = () => { state.ownerMode = !state.ownerMode; save(); applyUI(); r
+     
